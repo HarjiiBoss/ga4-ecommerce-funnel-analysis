@@ -102,7 +102,7 @@ Set before any outcome data was examined.
 | Correction for multiple comparisons | Benjamini-Hochberg at q = 0.10, applied to every comparison that meets the minimum segment size | Many segment comparisons produce some gaps by chance. Each lead goes to an A/B test before any change ships, so a share of false leads up to 10% is accepted; a stricter correction would miss real gaps |
 | Gap worth acting on | A gap counts only if its Benjamini-Hochberg adjusted p-value is at most 0.10 and the segment's step conversion differs from the rest's by at least 10% of the rest's rate | A significant gap can still be too small to justify a test. A relative threshold is used because the step's base rate is not known yet. The 10% value is a judgement with no business data behind it |
 
-**Blinding:**
+**Blinding:** When these rules were set (27 November 2026), the author had not read or watched any published analysis of this dataset's results and had not queried the dataset. The rules were drafted with an AI assistant, which did not look up or use published results for this dataset; its training data may include such material, so the analysis is blinded on the author's side only. Published analyses of this dataset will not be read until the Phase 4 results are written.
 
 ---
 
