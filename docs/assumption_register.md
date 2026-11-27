@@ -8,6 +8,7 @@ This register tracks every significant assumption in the project, from when it i
 |----|------------|----------|--------|-------|------------------|-------------------|-------|
 | A-001 | Country splits the sample into many small segments and placeholder values, so it is reported as exploratory and kept out of the corrected comparisons | Data | Judgement made in Phase 0, before any data was examined; the obfuscation note in the dataset documentation mentions `<Other>` placeholders | 0 | If country segments turn out large and clean, a real country gap would be reported only descriptively | Untested (checked in Phase 1 profiling) | Taofeek Salami |
 | A-002 | A funnel gap found in this observational data identifies where to test, not the effect a change would have | Analytical | No change was randomised in this data, so differences between segments can reflect who the visitors are, not the step itself | 0 | Treating a gap as an effect would overstate what a fix would deliver | Not testable | Taofeek Salami |
+| A-003 | Sessions are treated as independent in the segment comparisons until Phase 3 decides how to account for several sessions from the same user | Analytical | Sessions from the same user are related, which makes intervals that treat them as separate too narrow | 0 | Too-narrow intervals would let more gaps pass the Analysis Rules than the data supports | Untested (method chosen in Phase 3) | Taofeek Salami |
 
 <!-- Category: Business, Data, Analytical or Technical. -->
 
