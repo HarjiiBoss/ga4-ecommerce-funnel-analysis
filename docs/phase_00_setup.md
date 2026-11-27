@@ -34,23 +34,23 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 | Component | Setting |
 |-----------|---------|
-| Repository | `ga4-ecommerce-funnel-analysis`, created with `new_project.py` from Playbook v3.6.4 |
+| Repository | `ga4-ecommerce-funnel-analysis`, created with `new_project.py --source bigquery` from Playbook v3.6.4; private until Phase 5 |
 | Branching | Work on `phase-N-description` branches, merged into `main` by pull request |
 | Python | Version in a project virtual environment (`.venv`), packages from `requirements.txt` |
-| Database / warehouse | |
-| Authentication | |
+| Database / warehouse | BigQuery sandbox, in the GCP project used for Project 9 (ID in `.env`). Source: `bigquery-public-data.ga4_obfuscated_sample_ecommerce`, location US. Project 10 tables go in their own dataset, `p10_ga4`, created in Phase 1 in location US |
+| Authentication | Application Default Credentials from `gcloud auth application-default login`; no service-account key file |
 | Configuration | `.env` (not committed) holds local settings. `.env.example` is committed as a template |
-| Connection test | |
+| Connection test | 27 November 2026: `SELECT 1` ran through the Python client with `maximum_bytes_billed` set from `BQ_MAX_BYTES_BILLED` (1 GB); the source dataset's location was read as US; the schema of `events_20210131` was saved to `outputs/ga4_columns.csv` |
 
 ---
 
 # Issues and Resolutions
 
-<!-- Problems met during setup and how each was resolved. Delete the row if there were none. -->
-
 | Issue | What happened | Resolution |
 |-------|---------------|------------|
-| | | |
+| Planned clean-layer scan is above the cost cap | A dry run of the planned clean-layer columns (`event_date`, `event_timestamp`, `event_name`, `user_pseudo_id`, `event_params`, `device.category`, `traffic_source.medium`, `geo.country`, `ecommerce`) over 1 November 2020 to 31 January 2021 estimated 1.77 GB, above the 1 GB cap | Open: decided at the start of Phase 1, before the build (build one month at a time under the cap, or raise the cap for that one job and record why) |
+| No session-level traffic columns | The schema has `traffic_source` (the user's first acquisition) and no session-level source columns | A session-level medium can only come from `event_params`; whether it is filled is checked in Phase 1 (PROJECT_INFO.md → Analysis Rules → Segment definitions) |
+| `user_properties` value types | `user_properties.key` and every `user_properties.value` field, including `string_value`, are typed INT64 | Not used by any planned metric; recorded in the Phase 1 data dictionary |
 
 ---
 
