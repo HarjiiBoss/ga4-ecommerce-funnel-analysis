@@ -61,11 +61,11 @@ A funnel gap in observational data identifies where to test; it does not show th
 
 # Hypotheses
 
-<!-- For experiments and statistical tests. State whether tests are one-sided or two-sided. Delete this section if no formal tests are planned. -->
-
 | Metric | Type | Null Hypothesis (H₀) | Alternative Hypothesis (H₁) |
 |--------|------|----------------------|-----------------------------|
-| | Primary | | |
+| Step conversion at the step with the most sessions lost | Primary: one test per segment level that meets the minimum segment size | The segment level's step conversion equals that of all other sessions at the step | The two differ (two-sided) |
+
+The tests are read with the correction and thresholds in Analysis Rules. The test method is chosen in Phase 3.
 
 ---
 
@@ -117,13 +117,20 @@ Set before any outcome data was examined.
 
 # Business Objectives
 
--
+- Identify the funnel step that loses the most sessions, with its drop-off rate and the number of sessions lost.
+- Establish whether device category, traffic medium or new versus returning status show gaps at that step that meet the Analysis Rules.
+- Describe weekly retention of new users and the revenue recorded in the sample, as context for the funnel.
+- Recommend which step, and which segment if any, to test first.
 
 ---
 
 # Success Criteria
 
--
+- Every rate is published with its numerator, denominator, unit and time window.
+- The step ranking and every segment comparison follow the Analysis Rules as set on 27 November 2026; any later change is recorded in Revision History and reported with the findings.
+- Raw and clean layers reconcile (rows, users, sessions, transactions, revenue and date range) before Phase 2 starts.
+- Every notebook runs from a fresh kernel, and every figure in the write-up is found in the outputs.
+- The recommendation is stated at the evidence level the data supports, without causal language.
 
 ---
 
@@ -131,21 +138,26 @@ Set before any outcome data was examined.
 
 ## Included
 
--
+- The GA4 obfuscated sample for the Google Merchandise Store, all daily tables from 1 November 2020 to 31 January 2021.
+- The session-based ordered checkout funnel, ranked by sessions lost, with the user-based funnel as a sensitivity check.
+- Segment comparisons at the chosen step by device category, traffic medium and new versus returning status.
+- Country, reported descriptively and kept out of the corrected comparisons (A-001).
+- Weekly cohort retention of new users, revenue recorded in the sample and average order value, as context.
 
 ## Excluded
 
--
+- Engagement measures (engaged sessions, events per session, session length): no decision in this project depends on them.
+- Causal claims: no change was randomised in this data, so findings are stated as recorded or associated with.
+- Predictive modelling.
+- Statements about the store's actual performance: the data is an obfuscated sample.
+- Linking users across devices: the sample has no reliable cross-device identifier.
 
 ---
 
 # Expected Deliverables
 
-<!-- Keep the items that apply. -->
-
 - [ ] README
 - [ ] Executive Summary
-- [ ] Technical Report
 - [ ] SQL Scripts
 - [ ] Python Notebooks
 - [ ] Dashboard
@@ -159,23 +171,19 @@ Set before any outcome data was examined.
 
 # Available Data
 
-<!-- Copy source, licence, download date and checksum file from data/raw/SOURCE.txt and data/raw/SHA256SUMS.txt (Playbook Phase 1 → Dataset Library). -->
-
 | Dataset | Source | Publisher/uploader | Refresh Frequency | Status |
 |----------|--------|--------------------|-------------------|--------|
-| | | | | |
+| GA4 obfuscated sample e-commerce, daily tables `events_YYYYMMDD` | BigQuery public datasets: `bigquery-public-data.ga4_obfuscated_sample_ecommerce` | Google | Historical sample, 1 November 2020 to 31 January 2021 (dataset documentation); checked for changes by the Warehouse Snapshot Check from Phase 1 | Access confirmed 27 November 2026 (`notebooks/00_connection_check.ipynb`). Google's documentation page states no dataset-specific licence; the page's own content is under Creative Commons Attribution 4.0. Provenance is recorded in Phase 1 in `data/raw/SOURCE.txt` and `data/raw/WAREHOUSE_SNAPSHOT.csv` |
 
 ---
 
 # Planned Analytical Approach
 
-<!-- One bullet per phase: what will be done and why. -->
-
-- **Phase 1:**
-- **Phase 2:**
-- **Phase 3:**
-- **Phase 4:**
-- **Phase 5:**
+- **Phase 1:** Record warehouse provenance, decide how the clean-layer build stays within the cost cap, build the clean layer in `p10_ga4`, profile fields and placeholder values, check funnel event order and transaction IDs, choose the traffic-medium field from fill rates, and reconcile raw and clean.
+- **Phase 2:** Build the KPI baseline, the session funnel ranked by sessions lost, descriptive segment funnels at the chosen step, weekly cohort retention, and revenue recorded in the sample.
+- **Phase 3:** Choose the test for segment gaps, how sessions from the same user are handled (A-003), and the sensitivity checks.
+- **Phase 4:** Run the segment comparisons under the Analysis Rules, with the user-based funnel, flagged records and the Black Friday weeks as sensitivity checks.
+- **Phase 5:** Write the executive summary first, then the README, project page, dashboard and presentation notes, and run the publication checks before the repository goes public.
 
 ---
 
@@ -270,15 +278,22 @@ Set before any outcome data was examined.
 
 | Risk | Potential Impact | Mitigation |
 |------|------------------|------------|
-| | | |
+| Obfuscation has removed or altered funnel events | Step counts and drop-off are misstated | Phase 1 checks step presence and event order; the Decision supported line includes fixing the tracking first when a step cannot be measured |
+| Many segment comparisons produce gaps by chance | False leads are reported | Analysis Rules: minimum segment size, Benjamini-Hochberg correction and a gap worth acting on |
+| Sessions from the same user are not independent | Intervals are too narrow and too many gaps pass | Handled by the method chosen in Phase 3 (A-003) |
+| The window includes Black Friday and December | Funnel rates reflect a seasonal period | Weekly trend shown in Phase 2; Black Friday weeks in and out as a Phase 4 sensitivity check |
+| The clean-layer build exceeds the cost cap | The build fails, or the cap is raised without a record | Decided and recorded at the start of Phase 1 |
+| Sandbox tables expire after 60 days | The clean layer disappears during the project | The clean layer is rebuilt by a script, and every quoted result is saved to `outputs/` |
+| Prior knowledge of published results | Gaps that pass the rules are weaker evidence | Blinding statement in Analysis Rules; no published analyses of this dataset read until the Phase 4 results are written |
 
 ---
 
 # Constraints
 
-<!-- Data, time, tool and resource limits, for example platform quotas or missing variables. -->
-
--
+- Data: an obfuscated three-month sample, so every figure describes the sample and later cohorts have only a few observable weeks of retention.
+- Identity: `user_pseudo_id` identifies a browser or device, not a person.
+- Tools: BigQuery sandbox, where tables expire after 60 days; every query job is capped at 1 GB scanned unless a recorded decision raises the cap for one job.
+- Licence: no dataset-specific licence is stated in Google's documentation.
 
 ---
 
@@ -286,7 +301,10 @@ Set before any outcome data was examined.
 
 | Assumption | Reason | Validation Planned |
 |------------|--------|--------------------|
-| | | |
+| The sample covers 1 November 2020 to 31 January 2021 | Stated in Google's dataset documentation | Phase 1 date-range check (A-005) |
+| `ga_session_id` identifies one visit, and funnel events are recorded in the order they happened | Required by the session-based ordered funnel | Phase 1: events without a `ga_session_id`, and events out of order within a session (A-006) |
+| Country splits the sample into many small segments and placeholder values | Judgement made before any data was examined | Phase 1 profiling (A-001) |
+| Sessions can be treated as independent until Phase 3 decides otherwise | Simplifies the Phase 2 description | Method chosen in Phase 3 (A-003) |
 
 This table is the Phase 0 snapshot. Validation results are tracked in [docs/assumption_register.md](docs/assumption_register.md).
 
@@ -294,9 +312,10 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 # Dependencies
 
-<!-- Anything required before analysis can begin: access, accounts, credentials, data. Tick each when it is in place. -->
-
-- [ ]
+- [x] GCP project with the BigQuery API enabled (sandbox), shared with Project 9
+- [x] Application Default Credentials set up on this computer
+- [x] Read access to `bigquery-public-data.ga4_obfuscated_sample_ecommerce` (checked 27 November 2026)
+- [ ] Decision on how the Phase 1 clean-layer build stays within the cost cap
 
 ---
 
@@ -313,12 +332,20 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 # Project Notes
 
-<!-- Facts confirmed during the project, with where they were confirmed, kept separate from points that can only be taken from documentation. -->
+Confirmed in `notebooks/00_connection_check.ipynb` (27 November 2026):
 
----
+- The source dataset is stored in location US.
+- The schema of `events_20210131` has no session-level traffic-source columns; `traffic_source` holds `medium`, `name` and `source`.
+- Every `user_properties` field is typed INT64, including `string_value`.
+
+From Google's dataset documentation only, checked in Phase 1:
+
+- The sample covers 2020-11-01 to 2021-01-31.
+- Some fields hold the placeholder values `<Other>`, NULL and empty strings, and internal consistency may be limited.
 
 # Revision History
 
 | Date | Version | Summary |
 |------|---------|---------|
 | 2026-10-30 | 1.0 | Initial project charter created. |
+| 2026-11-27 | 1.1 | Phase 0 scoping completed: business question, metric definitions, Analysis Rules with the blinding statement, scope, risks and constraints. |
