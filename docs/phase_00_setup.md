@@ -40,7 +40,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 | Database / warehouse | BigQuery sandbox, in the GCP project used for Project 9 (ID in `.env`). Source: `bigquery-public-data.ga4_obfuscated_sample_ecommerce`, location US. Project 10 tables go in their own dataset, `p10_ga4`, created in Phase 1 in location US |
 | Authentication | Application Default Credentials from `gcloud auth application-default login`; no service-account key file |
 | Configuration | `.env` (not committed) holds local settings. `.env.example` is committed as a template |
-| Connection test | 27 November 2026: `SELECT 1` ran through the Python client with `maximum_bytes_billed` set from `BQ_MAX_BYTES_BILLED` (1 GB); the source dataset's location was read as US; the schema of `events_20210131` was saved to `outputs/ga4_columns.csv` |
+| Connection test | `notebooks/00_connection_check.ipynb`: `SELECT 1` through the Python client with `maximum_bytes_billed` set from `BQ_MAX_BYTES_BILLED` (1 GB), the source dataset's location, a dry-run cost estimate for the Phase 1 clean-layer build, and the schema of `events_20210131` saved to `outputs/ga4_columns.csv`. First run 27 November 2026; results are in the notebook's saved outputs |
 
 ---
 
