@@ -158,7 +158,7 @@ All Analysis Rules were set on 27 November 2026, before any query returned outco
 - [x] Assumption register started
 - [x] Security notes started
 - [x] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] `python3 tools/check_phase.py 0` passes
+- [x] `python3 tools/check_phase.py 0` passes
 
 ---
 
