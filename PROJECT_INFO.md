@@ -69,26 +69,6 @@ The tests are read with the correction and thresholds in Analysis Rules. The tes
 
 ---
 
-# Decision Rules
-
-<!-- For experiments. Set before the data is downloaded or examined (Playbook Part II, Phase 0). Include: significance level, minimum effect of interest (δ) or why none could be justified, what each outcome means, whether guardrails can block the decision, and whether the author had seen published results for this dataset. Delete this section if the project does not test a change. -->
-
-Set before any data was examined.
-
-**Significance level:**
-
-**Minimum effect of interest:**
-
-| Outcome | Rule | Reason |
-|---------|------|--------|
-| | | |
-
-**Guardrail:**
-
-**Blinding:**
-
----
-
 # Analysis Rules
 
 Set before any outcome data was examined.
@@ -101,6 +81,7 @@ Set before any outcome data was examined.
 | Minimum segment size | 400 sessions reaching the previous step, in the segment and in the rest. Smaller segments are reported descriptively, flagged as small, and left out of the corrected comparisons | At 400 sessions the widest possible 95% interval for a proportion is about ±4.9 percentage points. This is a precision judgement with no cost data behind it |
 | Correction for multiple comparisons | Benjamini-Hochberg at q = 0.10, applied to every comparison that meets the minimum segment size | Many segment comparisons produce some gaps by chance. Each lead goes to an A/B test before any change ships, so a share of false leads up to 10% is accepted; a stricter correction would miss real gaps |
 | Gap worth acting on | A gap counts only if its Benjamini-Hochberg adjusted p-value is at most 0.10 and the segment's step conversion differs from the rest's by at least 10% of the rest's rate | A significant gap can still be too small to justify a test. A relative threshold is used because the step's base rate is not known yet. The 10% value is a judgement with no business data behind it |
+| Seasonal sensitivity check | Repeat the segment comparisons at the chosen step without sessions dated 23 November to 6 December 2020 (`event_date`), the two weeks containing Black Friday (27 November) and Cyber Monday (30 November). Report whether each gap that met the rules still does; the primary result is not replaced | The window includes the peak shopping period. The dates are fixed before any outcome data, so the excluded weeks cannot be chosen after seeing which ones change the result |
 
 **Blinding:** When these rules were set (27 November 2026), the author had not read or watched any published analysis of this dataset's results and had not queried the dataset. The rules were drafted with an AI assistant, which did not look up or use published results for this dataset; its training data may include such material, so the analysis is blinded on the author's side only. Published analyses of this dataset will not be read until the Phase 4 results are written.
 
