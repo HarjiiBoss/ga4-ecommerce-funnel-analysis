@@ -75,13 +75,14 @@ Set before any outcome data was examined.
 
 | Rule | Value | Reason |
 |------|-------|--------|
-| Segment definitions | Device category: `device.category`. Traffic medium: the session's `medium` event parameter if Phase 1 finds it filled on session events, otherwise the user's first-acquisition medium (`traffic_source.medium`), labelled "first-touch medium". New versus returning: `ga_session_number` = 1 is new, above 1 is returning; sessions without it are left out of this split and counted | Fixed definitions stop segments being regrouped after the results are seen. Which medium field is used is decided in Phase 1 from fill rates only, before any funnel outcome is computed |
+| Segment definitions | Device category: `device.category`. Traffic medium: the session's own `medium` event parameter if at least 95% of sessions have a value other than NULL, an empty string or `<Other>` on at least one of their events; otherwise the user's first-acquisition medium (`traffic_source.medium`), labelled "first-touch medium". New versus returning: `ga_session_number` = 1 is new, above 1 is returning; sessions without it are left out of this split and counted. Placeholder levels of any segment (`<Other>`, `(data deleted)`, `(not set)`) are reported descriptively and kept out of the corrected comparisons | Fixed definitions stop segments being regrouped after the results are seen. The 95% completeness threshold was set on 28 November 2026, before the medium fill rate was seen; below it, an "unknown" medium group would be large enough to skew segment comparisons. The placeholder rule was added on 28 November 2026, after the medium values were profiled and before any funnel or conversion figure was computed: a placeholder is not a channel or device a team can act on |
 | Where segments are compared | At the funnel step with the most sessions lost. Segment gaps at other steps are reported as exploratory, without the correction | One pre-chosen comparison point keeps the number of corrected comparisons small, and it is the step the decision acts on |
 | What each comparison is | Each segment level against all other sessions at that step (one level against the rest), two-sided; a two-level split (new versus returning) is one comparison | A two-sided test allows a segment to be better or worse than the rest; comparing against the rest gives every level the same baseline |
 | Minimum segment size | 400 sessions reaching the previous step, in the segment and in the rest. Smaller segments are reported descriptively, flagged as small, and left out of the corrected comparisons | At 400 sessions the widest possible 95% interval for a proportion is about ±4.9 percentage points. This is a precision judgement with no cost data behind it |
 | Correction for multiple comparisons | Benjamini-Hochberg at q = 0.10, applied to every comparison that meets the minimum segment size | Many segment comparisons produce some gaps by chance. Each lead goes to an A/B test before any change ships, so a share of false leads up to 10% is accepted; a stricter correction would miss real gaps |
 | Gap worth acting on | A gap counts only if its Benjamini-Hochberg adjusted p-value is at most 0.10 and the segment's step conversion differs from the rest's by at least 10% of the rest's rate | A significant gap can still be too small to justify a test. A relative threshold is used because the step's base rate is not known yet. The 10% value is a judgement with no business data behind it |
 | Seasonal sensitivity check | Repeat the segment comparisons at the chosen step without sessions dated 23 November to 6 December 2020 (`event_date`), the two weeks containing Black Friday (27 November) and Cyber Monday (30 November). Report whether each gap that met the rules still does; the primary result is not replaced | The window includes the peak shopping period. The dates are fixed before any outcome data, so the excluded weeks cannot be chosen after seeing which ones change the result |
+| Cart-optional sensitivity funnel | Repeat the funnel and step ranking with `add_to_cart` optional: `begin_checkout` counts if it follows `view_item` in the session (with the 1-second tolerance), whether or not a cart event is present. If the step with the most sessions lost differs between the two funnels, both are reported, and the difference is treated as a tracking question for the cart and checkout steps | Added on 28 November 2026 after the Phase 1 quality checks showed 4,766 sessions reaching checkout with no cart event before it in any session; the data cannot show whether these visitors skipped the cart or the event was not recorded. Set after session counts per funnel event were seen in those checks, before the ordered funnel or the step ranking was computed |
 
 **Blinding:** When these rules were set (27 November 2026), the author had not read or watched any published analysis of this dataset's results and had not queried the dataset. The rules were drafted with an AI assistant, which did not look up or use published results for this dataset; its training data may include such material, so the analysis is blinded on the author's side only. Published analyses of this dataset will not be read until the Phase 4 results are written.
 
@@ -172,11 +173,11 @@ Set before any outcome data was examined.
 
 | Metric | Business Meaning | Notes |
 |---------|------------------|-------|
-| Step conversion and sessions lost, by funnel step (primary) | Where in the checkout path sessions stop, and how many | Session-based, ordered; steps ranked by sessions lost; user-based funnel as a sensitivity check |
+| Step conversion and sessions lost, by funnel step (primary) | Where in the checkout path sessions stop, and how many | Session-based, ordered with a 1-second tolerance; steps ranked by sessions lost; the user-based funnel and a cart-optional funnel as sensitivity checks |
 | Session conversion rate (secondary) | How often a visit includes a purchase | Denominator is all sessions |
 | Week-N retention (secondary) | Whether new users come back in later weeks | Weekly cohorts of new users; cells that end after 31 January 2021 are not observable |
-| Revenue recorded in the sample (supporting) | Scale of purchasing in the sample | Obfuscated; never carries the main conclusion |
-| Average order value (supporting) | Typical size of a transaction | Reported with the median transaction value |
+| Revenue recorded in the sample (supporting) | Scale of purchasing in the sample | Summed over orders; obfuscated; never carries the main conclusion |
+| Average order value (supporting) | Typical size of an order | Reported with the median order value |
 
 ## Step conversion and sessions lost, by funnel step (primary)
 
@@ -184,13 +185,13 @@ Set before any outcome data was examined.
 |----------|--------|
 | What is measured? | For each step of the checkout funnel, the share of sessions reaching the previous step that go on to reach this one, and the number that do not |
 | Why does it matter? | It locates the step where the most sessions stop, which is the step the Decision supported line acts on |
-| How is it calculated? | Step conversion(k) = sessions reaching step k ÷ sessions reaching step k−1; drop-off(k) = 1 − step conversion(k); sessions lost(k) = sessions reaching step k−1 − sessions reaching step k. Steps: all sessions → `view_item` → `add_to_cart` → `begin_checkout` → `add_shipping_info` → `add_payment_info` → `purchase`. A session reaches step k if it reached step k−1 and has a step-k event at or after its first step-(k−1) event. Steps are ranked by sessions lost, with drop-off reported alongside |
+| How is it calculated? | Step conversion(k) = sessions reaching step k ÷ sessions reaching step k−1; drop-off(k) = 1 − step conversion(k); sessions lost(k) = sessions reaching step k−1 − sessions reaching step k. Steps: all sessions → `view_item` → `add_to_cart` → `begin_checkout` → `add_shipping_info` → `add_payment_info` → `purchase`. A session reaches step k if it reached step k−1 and has a step-k event no earlier than 1 second before its first step-(k−1) event. Steps are ranked by sessions lost, with drop-off reported alongside |
 | What is one unit? | One session: a distinct `user_pseudo_id` and `ga_session_id` pair |
 | What is the denominator? | Sessions reaching the previous step; for the first step, all sessions in the window |
-| Over what time window? | The full sample, 1 November 2020 to 31 January 2021 (dates from the dataset documentation, confirmed in Phase 1) |
+| Over what time window? | The full sample, 1 November 2020 to 31 January 2021 (confirmed in Phase 1; dates are in UTC) |
 | In what units or currency? | Percentage of sessions (step conversion, drop-off); number of sessions (sessions lost) |
-| What assumptions exist? | Funnel events are recorded in the order they happened, and `ga_session_id` identifies one visit. Phase 1 checks both: events out of order within a session, and events without a `ga_session_id` |
-| What are the limitations? | One person on two devices counts as two users, and their sessions are not linked. A session that skips a step (for example, a purchase with no `begin_checkout` event) counts as stopping at the skipped step. Obfuscation may have removed or altered events |
+| What assumptions exist? | Every event has a `ga_session_id` (confirmed in Phase 1). Funnel events are recorded in the order they happened, within the 1-second tolerance; the Phase 1 quality checks found steps logged up to a second out of order and set the tolerance from that evidence |
+| What are the limitations? | One person on two devices counts as two users, and their sessions are not linked. 4,766 sessions reach `begin_checkout` with no `add_to_cart` event before it in any session; the ordered funnel counts them as stopping at `add_to_cart`, and a cart-optional funnel is reported as a sensitivity check. Obfuscation may have removed or altered events |
 | How will decisions change? | The step with the most sessions lost is the one prioritised for testing; segment gaps at that step are judged against the Analysis Rules |
 
 ## Session conversion rate (secondary)
@@ -227,30 +228,30 @@ Set before any outcome data was examined.
 
 | Question | Answer |
 |----------|--------|
-| What is measured? | Purchase revenue in US dollars recorded in the sample |
+| What is measured? | Purchase revenue in US dollars recorded in the sample, summed over orders |
 | Why does it matter? | It gives scale to purchasing in each segment; it does not carry the main conclusion |
-| How is it calculated? | Sum of `ecommerce.purchase_revenue_in_usd` over distinct `transaction_id` values on `purchase` events |
-| What is one unit? | One transaction |
+| How is it calculated? | An order is one real `transaction_id` within one user and session, or one `purchase` event without a real ID (NULL or `(not set)`). Revenue recorded in the sample = sum of `ecommerce.purchase_revenue_in_usd` over orders, each order counted once |
+| What is one unit? | One order |
 | What is the denominator? | None; it is a total |
 | Over what time window? | The full sample, and by week in Phase 2 |
 | In what units or currency? | US dollars, as recorded in the sample |
-| What assumptions exist? | One `transaction_id` is one order; duplicate and missing IDs are checked in Phase 1 |
-| What are the limitations? | The sample is obfuscated, so totals do not reflect the store's actual revenue; always labelled "revenue recorded in the sample" |
+| What assumptions exist? | Purchase events sharing a real ID, user and session are one order recorded more than once; a purchase event without a real ID is a separate order |
+| What are the limitations? | The sample is obfuscated, so totals do not reflect the store's actual revenue; always labelled "revenue recorded in the sample". Purchase events without a real ID carry 8.79% of purchase revenue, and any repeats among them cannot be detected. Order revenue and item revenue differ by about $1 on 18.6% of single-event orders; order revenue is used for totals |
 | How will decisions change? | None directly; it adds context to the size of each step and segment |
 
 ## Average order value (supporting)
 
 | Question | Answer |
 |----------|--------|
-| What is measured? | Average revenue recorded per transaction |
+| What is measured? | Average revenue recorded per order |
 | Why does it matter? | It shows whether segments differ in order size as well as in conversion |
-| How is it calculated? | Revenue recorded in the sample ÷ distinct transactions with a revenue value |
-| What is one unit? | One transaction |
-| What is the denominator? | Distinct transactions with a non-null `purchase_revenue_in_usd` |
+| How is it calculated? | Revenue recorded in the sample ÷ number of orders, with orders defined as for revenue |
+| What is one unit? | One order |
+| What is the denominator? | Orders (every purchase event carries revenue, confirmed in Phase 1) |
 | Over what time window? | The full sample |
-| In what units or currency? | US dollars per transaction, as recorded in the sample |
+| In what units or currency? | US dollars per order, as recorded in the sample |
 | What assumptions exist? | As for revenue recorded in the sample |
-| What are the limitations? | A few large orders pull the mean up, so the median transaction value is reported alongside; obfuscation applies as above |
+| What are the limitations? | A few large orders pull the mean up, so the median order value is reported alongside; obfuscation applies as above |
 | How will decisions change? | Context only |
 
 ---
@@ -296,7 +297,7 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 - [x] GCP project with the BigQuery API enabled (sandbox), shared with Project 9
 - [x] Application Default Credentials set up on this computer
 - [x] Read access to `bigquery-public-data.ga4_obfuscated_sample_ecommerce` (checked 27 November 2026)
-- [ ] Decision on how the Phase 1 clean-layer build stays within the cost cap
+- [x] Decision on how the Phase 1 clean-layer build stays within the cost cap (docs/phase_01_data_preparation.md → Methods Explained)
 
 ---
 
@@ -319,10 +320,18 @@ Confirmed in `notebooks/00_connection_check.ipynb` (27 November 2026):
 - The schema of `events_20210131` has no session-level traffic-source columns; `traffic_source` holds `medium`, `name` and `source`.
 - Every `user_properties` field is typed INT64, including `string_value`.
 
+Confirmed in `notebooks/01_data_loading.ipynb` and `notebooks/02_cleaning_eda.ipynb` (28 November 2026):
+
+- The source has 92 daily tables, `events_20201101` to `events_20210131`, holding 4,295,584 events.
+- `ga_session_id` and `ga_session_number` are stored in the integer field on every event; `medium` is stored as a string, on 33.5% of events.
+- `user_id` is empty on every event, so the sample has no logged-in identifier.
+- 68.54% of sessions carry a session-level medium, below the 95% threshold, so the traffic-medium segment uses the first-touch medium.
+- The data holds placeholder values beyond those in Google's documentation: `(data deleted)` in both medium fields, and `(not set)` as the only `transaction_id` value on non-purchase events.
+
 From Google's dataset documentation only, checked in Phase 1:
 
-- The sample covers 2020-11-01 to 2021-01-31.
-- Some fields hold the placeholder values `<Other>`, NULL and empty strings, and internal consistency may be limited.
+- The sample covers 2020-11-01 to 2021-01-31: the table names match; the first and last event dates are checked with the timestamp checks.
+- Internal consistency may be limited: checked by the Phase 1 quality checks.
 
 # Revision History
 
@@ -330,3 +339,6 @@ From Google's dataset documentation only, checked in Phase 1:
 |------|---------|---------|
 | 2026-10-30 | 1.0 | Initial project charter created. |
 | 2026-11-27 | 1.1 | Phase 0 scoping completed: business question, metric definitions, Analysis Rules with the blinding statement, scope, risks and constraints. |
+| 2026-11-28 | 1.2 | Analysis Rules: a 95% session completeness threshold added to the traffic-medium segment definition, set before the medium fill rate was seen. |
+| 2026-11-28 | 1.3 | Analysis Rules: placeholder segment levels reported descriptively and kept out of the corrected comparisons; added after the medium values were profiled, before any outcome was computed. |
+| 2026-11-28 | 1.4 | Primary metric: 1-second ordering tolerance, set from the Phase 1 timing evidence; cart-optional sensitivity funnel added to Analysis Rules; orders and revenue redefined so that duplicate purchase events count once and purchases without a real ID are kept. Changes made after the Phase 1 quality checks, before any funnel or revenue figure was computed. |

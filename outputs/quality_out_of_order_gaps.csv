@@ -1,0 +1,3 @@
+pair,sessions,gap_1s_or_less,gap_5s_or_less,median_gap_seconds,p90_gap_seconds,max_gap_seconds
+begin_checkout before add_to_cart,541,0,0,62.20443,90.130626,1679.444523
+add_shipping_info before begin_checkout,4023,4013,4019,0.001144,0.018277,17.781775

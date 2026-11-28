@@ -1,0 +1,6 @@
+step_number,step,previous_step,sessions_with_step,without_previous_step,only_before_previous_step
+2,add_to_cart,view_item,15188,15,6
+3,begin_checkout,add_to_cart,11106,5145,541
+4,add_shipping_info,begin_checkout,11105,1,4023
+5,add_payment_info,add_shipping_info,6815,3,0
+6,purchase,add_payment_info,4848,3,0

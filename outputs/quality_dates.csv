@@ -1,0 +1,2 @@
+first_event_date,last_event_date,first_timestamp_utc,last_timestamp_utc,date_differs_from_utc,differing_min_utc_hour,differing_max_utc_hour
+2020-11-01,2021-01-31,2020-11-01 00:00:04.579566+00:00,2021-01-31 23:59:55.412363+00:00,0,,
