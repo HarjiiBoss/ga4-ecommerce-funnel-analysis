@@ -155,10 +155,6 @@ Dates checked against an ordered key (invoice or ID numbers): not applicable, si
 
 Evidence: `outputs/reconciliation_raw_clean.csv`; the notebook stops if any difference is unexplained.
 
-Date format or locale set at import: <!-- for example, "English (United States), m/d/yyyy" -->
-
-Dates checked against an ordered key (invoice or ID numbers): <!-- yes / not applicable, with the result -->
-
 ---
 
 # Supporting Documentation Updated
