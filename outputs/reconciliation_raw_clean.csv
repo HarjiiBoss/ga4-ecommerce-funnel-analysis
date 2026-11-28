@@ -1,0 +1,11 @@
+check,raw,clean,explained_by
+Row count,4295584,4295584,none expected
+Distinct users,270154,270154,none expected
+Distinct sessions,360129,360129,none expected
+Event types with a different count,0,0,none expected
+First date,20201101,20201101,none expected
+Last date,20210131,20210131,none expected
+Dates that failed conversion,0,0,none expected
+Real transaction IDs,4451,4451,none expected
+Purchase events (raw) and orders (clean),5692,5372,320 extra events of orders recorded more than once
+"Revenue recorded, USD",362165.0,340647.0,"21,518.00 repeated revenue of orders recorded more than once"
