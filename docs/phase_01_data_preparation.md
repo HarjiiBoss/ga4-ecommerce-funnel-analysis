@@ -18,35 +18,35 @@ It is to understand the evidence available for later analysis.
 
 | Field | Value |
 |--------|-------|
-| Status | Not Started |
-| Started | |
+| Status | In Progress |
+| Started | 2026-11-28 |
 | Completed | |
-| Owner | |
-| Last Updated | 2026-10-30 |
+| Owner | Taofeek Salami |
+| Last Updated | 2026-11-28 |
 
 ---
 
 # Data Acquisition
 
-Document every dataset used during this phase.
-
 | Dataset | Source | Owner | Extraction Date | Refresh Frequency | Notes |
 |----------|--------|-------|-----------------|-------------------|------|
-| | | | | | |
+| GA4 obfuscated sample e-commerce | `bigquery-public-data.ga4_obfuscated_sample_ecommerce`, queried in place in BigQuery | Google | First query 2026-11-27; snapshot 2026-11-28 | Historical sample; checked for changes by the Warehouse Snapshot Check | 92 daily tables, `events_20201101` to `events_20210131` |
 
 ## Provenance
 
-| File | Licence | Original Publisher | SHA-256 Checksum | Download Date | Row Count |
-|------|---------|--------------------|------------------|---------------|-----------|
-| | | | | | |
+| Source tables | Licence | Publisher | Snapshot file | Accessed | Tables and rows |
+|---------------|---------|-----------|---------------|----------|-----------------|
+| `events_20201101` to `events_20210131` | No dataset-specific licence stated in Google's documentation; the documentation page is under Creative Commons Attribution 4.0 | Google | `data/raw/WAREHOUSE_SNAPSHOT.csv` | 2026-11-27 | 92 tables, 4,295,584 rows, 3.34 GiB stored |
 
-<!-- The loading notebook stops if the checksum differs (Playbook Phase 1 → Data Provenance). -->
+The loading notebook stops if a source table is added, removed or changes row count compared with the snapshot (Playbook Phase 1 → Data Provenance).
 
 ---
 
 # Dataset Overview
 
-Provide a high-level description of the dataset and its relevance to the business problem.
+The source is Google's obfuscated GA4 export for the Google Merchandise Store: one BigQuery table per day and one row per event, with event parameters, items, device, geography and traffic source held in nested fields. It records what visitors did on the store's website, which is the evidence for the funnel, segment and retention questions in PROJECT_INFO.md.
+
+The fields this project uses are copied unchanged into two raw-layer tables in the `p10_ga4` dataset: `events_raw` (4,295,584 rows, 0.410 GiB) and `purchase_items_raw` (16,003 rows, 0.002 GiB), both expiring on 27 January 2027. Profiling and cleaning run on these tables, not on the public source.
 
 ---
 
@@ -269,7 +269,17 @@ Identify risks that may influence interpretation or later modelling.
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in financial-model-foundation. Delete the example block if the phase used none. -->
+### Raw-layer build within the cost cap
+
+- **Decision:** each raw-layer table is written by one `CREATE OR REPLACE TABLE` job. The events build runs with a 2 GB cap (`BUILD_MAX_BYTES_BILLED`) because its dry run was 1.77 GB; the items build keeps the 1 GB default cap, as does every other query. Each build is dry-run first and stops if the scan would exceed its cap.
+- **Alternatives considered:** three monthly tables under the 1 GB cap, which the sandbox's lack of `INSERT` would turn into three tables read with a wildcard, for no saving in storage; a local Parquet extract, which protects warehouse storage, not the constraint at 0.41 GiB, and puts 4.3 million rows on an 8 GB laptop.
+- **How to read the result:** the builds scanned 1.77 GB and 0.48 GB of the sandbox's 1 TiB monthly query allowance and stored 0.41 GiB of its 10 GiB lifetime storage allowance. The Phase 0 estimate (1.77 GB) covered the event fields only and left out the items needed for revenue by item and category.
+
+### Raw layer copied unchanged and built once
+
+- **Decision:** `events_raw` and `purchase_items_raw` copy the fields the project uses without casting, recoding or filtering; each session parameter keeps both its integer and its string field. A table is built only if it does not exist or `REBUILD` is set, so re-running the notebook does not rebuild it.
+- **Alternatives considered:** building a clean table before profiling would fix cleaning choices before the data is understood, and every later change would need a rebuild that uses lifetime storage; querying the public tables at every step would re-read 1.77 GB each time.
+- **How to read the result:** `events_raw` has one row per source event (4,295,584), checked by the notebook. The clean layer is built on top of these tables after profiling. If a later phase runs after 27 January 2027, the tables are rebuilt with `REBUILD` and the storage used is recorded.
 
 ### [Method, rule or definition]
 
@@ -308,7 +318,7 @@ Proceed to **Phase 2 — Business Analysis** only when:
 - [ ] Raw data preserved
 - [ ] Processed dataset created
 - [ ] Raw-to-clean reconciliation recorded, with every difference explained
-- [ ] Checksum recorded and checked by the loading notebook
+- [ ] Warehouse snapshot recorded and checked by the loading notebook
 
 ---
 

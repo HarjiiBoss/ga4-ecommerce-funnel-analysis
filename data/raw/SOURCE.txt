@@ -1,6 +1,6 @@
-Source:        To be defined in Phase 0  (project.dataset, e.g. bigquery-public-data.<dataset>)
-Publisher:     To be defined in Phase 0
-Terms of use:  To be defined in Phase 0  (link to the dataset's terms or licence)
-Accessed:      To be defined in Phase 0  (date of the first query)
-Coverage:      To be defined in Phase 0  (tables and date range used)
-Snapshot:      data/raw/WAREHOUSE_SNAPSHOT.csv, written by the loading notebook on its first run
+Source:        bigquery-public-data.ga4_obfuscated_sample_ecommerce (daily tables events_YYYYMMDD)
+Publisher:     Google, BigQuery public datasets programme. Documentation: https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
+Terms of use:  No dataset-specific licence is stated in Google's documentation; the documentation page is under Creative Commons Attribution 4.0
+Accessed:      2026-11-27 (first query, notebooks/00_connection_check.ipynb)
+Coverage:      All 92 tables, events_20201101 to events_20210131
+Snapshot:      data/raw/WAREHOUSE_SNAPSHOT.csv, written 2026-11-28 by notebooks/01_data_loading.ipynb

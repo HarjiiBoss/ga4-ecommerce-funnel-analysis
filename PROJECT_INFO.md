@@ -296,7 +296,7 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 - [x] GCP project with the BigQuery API enabled (sandbox), shared with Project 9
 - [x] Application Default Credentials set up on this computer
 - [x] Read access to `bigquery-public-data.ga4_obfuscated_sample_ecommerce` (checked 27 November 2026)
-- [ ] Decision on how the Phase 1 clean-layer build stays within the cost cap
+- [x] Decision on how the Phase 1 clean-layer build stays within the cost cap (docs/phase_01_data_preparation.md → Methods Explained)
 
 ---
 
