@@ -165,10 +165,10 @@ Dates checked against an ordered key (invoice or ID numbers): <!-- yes / not app
 
 Confirm supporting documentation has been maintained throughout this phase.
 
-- [ ] Data Dictionary
+- [x] Data Dictionary
 - [x] Cleaning Log
 - [ ] Assumption Register
-- [ ] Project Glossary
+- [x] Project Glossary
 
 ---
 

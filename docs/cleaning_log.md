@@ -128,7 +128,7 @@ No event rows were removed: `events_clean` has the same 4,295,584 rows as the ra
 - [x] Data types validated: no failed date conversions
 - [x] Business rules rechecked: revenue sits on purchase events only; every order difference is explained by duplicates
 - [x] Summary statistics compared before and after cleaning: revenue totals and date range
-- [ ] Cleaning decisions reflected in the Data Dictionary
+- [x] Cleaning decisions reflected in the Data Dictionary
 
 ---
 
