@@ -1,0 +1,11 @@
+event_name,events,with_transaction_id,distinct_ids
+view_item,386068,381349,1
+view_promotion,190104,188366,1
+add_to_cart,58543,58539,1
+begin_checkout,38757,38587,1
+select_item,31007,31007,1
+add_shipping_info,19722,19552,1
+add_payment_info,13899,13807,1
+select_promotion,9450,9373,1
+purchase,5692,5669,4452
+view_item_list,71,60,1

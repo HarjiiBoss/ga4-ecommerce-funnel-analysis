@@ -1,0 +1,17 @@
+field,type,null,empty,other,distinct,null_pct,empty_pct,other_pct
+event_date,STRING,0,0,0,92,0.0,0.0,0.0
+event_timestamp,INTEGER,0,0,0,2902279,0.0,0.0,0.0
+event_name,STRING,0,0,0,17,0.0,0.0,0.0
+user_pseudo_id,STRING,0,0,0,270154,0.0,0.0,0.0
+user_id,STRING,4295584,0,0,0,100.0,0.0,0.0
+ga_session_id_int,INTEGER,0,0,0,349545,0.0,0.0,0.0
+ga_session_id_str,STRING,4295584,0,0,0,100.0,0.0,0.0
+ga_session_number_int,INTEGER,0,0,0,100,0.0,0.0,0.0
+ga_session_number_str,STRING,4295584,0,0,0,100.0,0.0,0.0
+medium_int,INTEGER,4295584,0,0,0,100.0,0.0,0.0
+medium_str,STRING,2856370,0,88572,8,66.5,0.0,2.06
+device_category,STRING,0,0,0,3,0.0,0.0,0.0
+first_touch_medium,STRING,0,0,597482,6,0.0,0.0,13.91
+country,STRING,0,0,0,109,0.0,0.0,0.0
+transaction_id,STRING,3549275,0,0,4452,82.63,0.0,0.0
+purchase_revenue_in_usd,FLOAT,4289892,0,0,343,99.87,0.0,0.0
