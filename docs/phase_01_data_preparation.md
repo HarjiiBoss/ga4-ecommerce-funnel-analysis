@@ -127,26 +127,33 @@ Summary: for 4,125 orders with a single `purchase` event, every order has items 
 
 # Cleaning Decisions
 
-Summarize the major cleaning activities performed during this phase.
-
 | Activity | Reason | Related Documentation |
 |----------|--------|-----------------------|
-| | | Cleaning Log |
+| Clean layer built as three views: `events_clean`, `orders`, `purchase_items_clean` | Views use no storage and a rule can change without a rebuild | `sql/01_data_preparation.sql` |
+| Five empty or unused columns left out | Empty fields, and a session medium below the 95% rule | Cleaning Log → Variables Removed |
+| Dates and timestamps converted to DATE and TIMESTAMP (UTC) | Date logic needs real types | Cleaning Log → Data Type Corrections |
+| `(not set)` in `transaction_id` set to NULL | Placeholder, not an ID | Cleaning Log |
+| Orders counted once; purchases without a real ID kept as separate orders | 320 duplicate purchase events; 8.79% of revenue on purchases without an ID | Cleaning Log → Duplicate Records |
+| Placeholder medium levels flagged, not changed | Reported descriptively under the Analysis Rules | Cleaning Log → Category Standardization |
 
 ---
 
 # Raw-to-Clean Reconciliation
 
-<!-- Every difference must be explained by a logged cleaning decision (Playbook Phase 1 → Reconcile Raw and Clean). -->
-
 | Check | Raw | Clean | Difference | Explained by |
 |-------|-----|-------|------------|--------------|
-| Row count | | | | |
-| Distinct keys | | | | |
-| Category counts | | | | |
-| Numeric column totals | | | | |
-| Values that failed type conversion | | | | |
-| Date range (earliest – latest) | | | | |
+| Row count | 4,295,584 | 4,295,584 | 0 | |
+| Distinct keys | 270,154 users; 360,129 sessions; 4,451 real transaction IDs | Same | 0 | |
+| Category counts | 17 event types | Same count for each type | 0 | |
+| Numeric column totals | Purchase revenue $362,165 over 5,692 purchase events | $340,647 over 5,372 orders | $21,518; 320 events | Orders recorded more than once, counted once (Cleaning Log) |
+| Values that failed type conversion | 0 dates | 0 | 0 | |
+| Date range (earliest – latest) | 2020-11-01 – 2021-01-31 | Same | 0 | |
+
+Date format or locale set at import: `event_date` is text in `YYYYMMDD` form, converted with `PARSE_DATE('%Y%m%d', …)`; timestamps are microseconds since 1970 in UTC.
+
+Dates checked against an ordered key (invoice or ID numbers): not applicable, since the events have no ordered ID; `event_date` was checked against the UTC date of each event's timestamp instead and matches on every event.
+
+Evidence: `outputs/reconciliation_raw_clean.csv`; the notebook stops if any difference is unexplained.
 
 Date format or locale set at import: <!-- for example, "English (United States), m/d/yyyy" -->
 
@@ -159,7 +166,7 @@ Dates checked against an ordered key (invoice or ID numbers): <!-- yes / not app
 Confirm supporting documentation has been maintained throughout this phase.
 
 - [ ] Data Dictionary
-- [ ] Cleaning Log
+- [x] Cleaning Log
 - [ ] Assumption Register
 - [ ] Project Glossary
 
