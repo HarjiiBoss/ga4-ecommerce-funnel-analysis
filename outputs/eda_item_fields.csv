@@ -1,0 +1,2 @@
+items,item_id_missing,item_name_missing,item_category_missing,distinct_item_ids,distinct_categories,min_price_usd,max_price_usd,price_missing,min_quantity,max_quantity,quantity_missing
+16003,448,448,678,810,22,1.0,120.0,448,1,160,448

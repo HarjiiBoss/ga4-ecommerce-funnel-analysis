@@ -1,0 +1,10 @@
+statistic,value
+0.25,22.0
+0.5,44.0
+0.75,80.0
+0.9,133.0
+0.99,362.0
+mean,63.41157855547282
+max,1530.0
+extreme_limit,254.0
+orders_above_limit,129.0
