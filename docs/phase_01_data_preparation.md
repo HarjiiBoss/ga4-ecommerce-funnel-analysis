@@ -52,26 +52,26 @@ The fields this project uses are copied unchanged into two raw-layer tables in t
 
 # Initial Data Profiling
 
-Record the initial characteristics of the dataset before any modifications.
-
 | Item | Value |
 |------|-------|
-| Row Count | |
-| Column Count | |
-| Observation Unit | |
-| Time Coverage | |
-| Target Variable | |
-| Primary Identifier | |
+| Row Count | 4,295,584 events in `events_raw`, equal to the source |
+| Column Count | 16 in `events_raw`, taken from 108 field paths in the source schema |
+| Observation Unit | One event. Sessions are built from `user_pseudo_id` and `ga_session_id`; users are `user_pseudo_id` |
+| Time Coverage | 92 distinct `event_date` values; the first and last dates are checked with the timestamp checks |
+| Target Variable | None: observational event data; the funnel events are the steps measured |
+| Primary Identifier | No single key: events have no ID. Sessions: `user_pseudo_id` + `ga_session_id`. Transactions: `transaction_id` on `purchase` events |
 
 ---
 
 # Variable Summary
 
-Document the major variable groups within the dataset.
-
 | Variable Group | Description |
 |---------------|-------------|
-| | |
+| Event | `event_date`, `event_timestamp`, `event_name` (17 event types) |
+| Identity and session | `user_pseudo_id`; `user_id` (empty on every event); `ga_session_id` and `ga_session_number` (integer field on every event; session number 1 to 154) |
+| Traffic | `medium_str` (session-level parameter, on 33.5% of events); `first_touch_medium` (6 values, including the placeholders `<Other>` and `(data deleted)`) |
+| Device and geography | `device_category` (3 values); `country` (109 values) |
+| Purchase | `transaction_id` and `purchase_revenue_in_usd` on events; `purchase_items_raw` holds item ID, name, category, price, quantity and item revenue for purchase events |
 
 ---
 
@@ -81,7 +81,7 @@ Evaluate data quality before making any changes.
 
 ## Missing Values
 
-Summary:
+Summary: `user_id` is empty on every event. The session-level `medium` is NULL on 66.5% of events, and 68.54% of sessions carry one, below the 95% rule, so the first-touch medium is used for segments. `purchase_revenue_in_usd` is filled on 5,692 events; the number of `purchase` events is also 5,692, and whether they are the same events is checked with the transaction checks. Placeholder values beyond Google's documentation were found: `(data deleted)` in both medium fields, and `(not set)` as the only `transaction_id` value on 740,640 non-purchase events, treated as missing in the clean layer. `<Other>` is 13.91% of `first_touch_medium` events. `country` and `device_category` have no NULL, empty or `<Other>` values. Evidence: `outputs/profile_field_fill.csv`, `outputs/profile_values_*.csv`, `outputs/profile_transaction_id_by_event.csv`, `outputs/profile_session_medium.csv`.
 
 ---
 
@@ -280,6 +280,18 @@ Identify risks that may influence interpretation or later modelling.
 - **Decision:** `events_raw` and `purchase_items_raw` copy the fields the project uses without casting, recoding or filtering; each session parameter keeps both its integer and its string field. A table is built only if it does not exist or `REBUILD` is set, so re-running the notebook does not rebuild it.
 - **Alternatives considered:** building a clean table before profiling would fix cleaning choices before the data is understood, and every later change would need a rebuild that uses lifetime storage; querying the public tables at every step would re-read 1.77 GB each time.
 - **How to read the result:** `events_raw` has one row per source event (4,295,584), checked by the notebook. The clean layer is built on top of these tables after profiling. If a later phase runs after 27 January 2027, the tables are rebuilt with `REBUILD` and the storage used is recorded.
+
+### Traffic-medium field for segments
+
+- **Decision:** the first-touch medium (`traffic_source.medium`) is used, labelled "first-touch medium", because 68.54% of sessions carry a session-level medium, below the 95% threshold set beforehand.
+- **Alternatives considered:** the session-level `medium` parameter, which would leave about three sessions in ten with an unknown medium; 46,743 sessions also carry two or more different session-level values, which would need a tie-break rule.
+- **How to read the result:** a medium segment describes how a user first arrived at the store, not what brought them to that particular session.
+
+### Placeholder values
+
+- **Decision:** `(not set)` in `transaction_id` is treated as missing in the clean layer, and placeholder segment levels (`<Other>`, `(data deleted)`, `(not set)`) are reported descriptively, outside the corrected comparisons. The raw layer keeps every value as it is.
+- **Alternatives considered:** keeping `(not set)` as a value would count 740,640 non-purchase events as one transaction; comparing placeholder levels would add comparisons that no team can act on.
+- **How to read the result:** transaction counts include real IDs only; medium comparisons cover `organic`, `(none)`, `referral` and `cpc`, and the placeholder groups are shown with their sizes.
 
 ---
 

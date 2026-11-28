@@ -75,7 +75,7 @@ Set before any outcome data was examined.
 
 | Rule | Value | Reason |
 |------|-------|--------|
-| Segment definitions | Device category: `device.category`. Traffic medium: the session's own `medium` event parameter if at least 95% of sessions have a value other than NULL, an empty string or `<Other>` on at least one of their events; otherwise the user's first-acquisition medium (`traffic_source.medium`), labelled "first-touch medium". New versus returning: `ga_session_number` = 1 is new, above 1 is returning; sessions without it are left out of this split and counted | Fixed definitions stop segments being regrouped after the results are seen. The 95% completeness threshold was set on 28 November 2026, before the medium fill rate was seen; below it, an "unknown" medium group would be large enough to skew segment comparisons |
+| Segment definitions | Device category: `device.category`. Traffic medium: the session's own `medium` event parameter if at least 95% of sessions have a value other than NULL, an empty string or `<Other>` on at least one of their events; otherwise the user's first-acquisition medium (`traffic_source.medium`), labelled "first-touch medium". New versus returning: `ga_session_number` = 1 is new, above 1 is returning; sessions without it are left out of this split and counted. Placeholder levels of any segment (`<Other>`, `(data deleted)`, `(not set)`) are reported descriptively and kept out of the corrected comparisons | Fixed definitions stop segments being regrouped after the results are seen. The 95% completeness threshold was set on 28 November 2026, before the medium fill rate was seen; below it, an "unknown" medium group would be large enough to skew segment comparisons. The placeholder rule was added on 28 November 2026, after the medium values were profiled and before any funnel or conversion figure was computed: a placeholder is not a channel or device a team can act on |
 | Where segments are compared | At the funnel step with the most sessions lost. Segment gaps at other steps are reported as exploratory, without the correction | One pre-chosen comparison point keeps the number of corrected comparisons small, and it is the step the decision acts on |
 | What each comparison is | Each segment level against all other sessions at that step (one level against the rest), two-sided; a two-level split (new versus returning) is one comparison | A two-sided test allows a segment to be better or worse than the rest; comparing against the rest gives every level the same baseline |
 | Minimum segment size | 400 sessions reaching the previous step, in the segment and in the rest. Smaller segments are reported descriptively, flagged as small, and left out of the corrected comparisons | At 400 sessions the widest possible 95% interval for a proportion is about ±4.9 percentage points. This is a precision judgement with no cost data behind it |
@@ -319,10 +319,18 @@ Confirmed in `notebooks/00_connection_check.ipynb` (27 November 2026):
 - The schema of `events_20210131` has no session-level traffic-source columns; `traffic_source` holds `medium`, `name` and `source`.
 - Every `user_properties` field is typed INT64, including `string_value`.
 
+Confirmed in `notebooks/01_data_loading.ipynb` and `notebooks/02_cleaning_eda.ipynb` (28 November 2026):
+
+- The source has 92 daily tables, `events_20201101` to `events_20210131`, holding 4,295,584 events.
+- `ga_session_id` and `ga_session_number` are stored in the integer field on every event; `medium` is stored as a string, on 33.5% of events.
+- `user_id` is empty on every event, so the sample has no logged-in identifier.
+- 68.54% of sessions carry a session-level medium, below the 95% threshold, so the traffic-medium segment uses the first-touch medium.
+- The data holds placeholder values beyond those in Google's documentation: `(data deleted)` in both medium fields, and `(not set)` as the only `transaction_id` value on non-purchase events.
+
 From Google's dataset documentation only, checked in Phase 1:
 
-- The sample covers 2020-11-01 to 2021-01-31.
-- Some fields hold the placeholder values `<Other>`, NULL and empty strings, and internal consistency may be limited.
+- The sample covers 2020-11-01 to 2021-01-31: the table names match; the first and last event dates are checked with the timestamp checks.
+- Internal consistency may be limited: checked by the Phase 1 quality checks.
 
 # Revision History
 
@@ -331,3 +339,4 @@ From Google's dataset documentation only, checked in Phase 1:
 | 2026-10-30 | 1.0 | Initial project charter created. |
 | 2026-11-27 | 1.1 | Phase 0 scoping completed: business question, metric definitions, Analysis Rules with the blinding statement, scope, risks and constraints. |
 | 2026-11-28 | 1.2 | Analysis Rules: a 95% session completeness threshold added to the traffic-medium segment definition, set before the medium fill rate was seen. |
+| 2026-11-28 | 1.3 | Analysis Rules: placeholder segment levels reported descriptively and kept out of the corrected comparisons; added after the medium values were profiled, before any outcome was computed. |
