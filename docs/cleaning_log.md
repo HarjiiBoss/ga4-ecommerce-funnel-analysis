@@ -84,7 +84,8 @@ Cleaning decisions should preserve analytical evidence whenever possible.
 
 | Variable | Detection Method | Action Taken | Justification | Notes |
 |----------|------------------|--------------|---------------|------|
-| Order revenue; events per session | Assessed in the EDA | Pending | | |
+| Events per session | Percentiles; 99th percentile 125, maximum 1,007 | None; kept unchanged | The funnel counts each session once, so session length carries no weight | 3,580 sessions above 125 events |
+| Order revenue | Q3 + 3 × IQR ($254) | None; kept unchanged | Supporting metric; the median order value is reported next to the mean | 129 orders above $254; maximum $1,530 |
 
 ---
 

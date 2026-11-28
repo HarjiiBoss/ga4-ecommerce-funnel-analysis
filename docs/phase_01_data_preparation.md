@@ -18,9 +18,9 @@ It is to understand the evidence available for later analysis.
 
 | Field | Value |
 |--------|-------|
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-11-28 |
-| Completed | |
+| Completed | 2026-11-28 |
 | Owner | Taofeek Salami |
 | Last Updated | 2026-11-28 |
 
@@ -167,7 +167,7 @@ Confirm supporting documentation has been maintained throughout this phase.
 
 - [x] Data Dictionary
 - [x] Cleaning Log
-- [ ] Assumption Register
+- [x] Assumption Register
 - [x] Project Glossary
 
 ---
@@ -239,7 +239,7 @@ These guide Phase 2 and are not findings.
 
 # Phase Deliverables
 
-- [ ] Clean dataset
+- [x] Clean dataset
 - [x] Data Dictionary updated
 - [x] Cleaning Log updated
 - [x] Assumption Register updated
@@ -313,46 +313,46 @@ Proceed to **Phase 2 — Business Analysis** only when:
 
 ## Data Understanding
 
-- [ ] Dataset fully profiled
-- [ ] Variables understood
-- [ ] Major business entities identified
+- [x] Dataset fully profiled
+- [x] Variables understood
+- [x] Major business entities identified
 
 ---
 
 ## Data Quality
 
-- [ ] Missing values assessed
-- [ ] Duplicate records assessed
-- [ ] Invalid values investigated
-- [ ] Outliers reviewed
-- [ ] Timestamp integrity verified
-- [ ] Date format or locale set explicitly at import, and the date range matches the documented period
+- [x] Missing values assessed
+- [x] Duplicate records assessed
+- [x] Invalid values investigated
+- [x] Outliers reviewed
+- [x] Timestamp integrity verified
+- [x] Date format or locale set explicitly at import, and the date range matches the documented period
 
 ---
 
 ## Cleaning
 
-- [ ] Cleaning decisions documented
-- [ ] Raw data preserved
-- [ ] Processed dataset created
-- [ ] Raw-to-clean reconciliation recorded, with every difference explained
-- [ ] Warehouse snapshot recorded and checked by the loading notebook
+- [x] Cleaning decisions documented
+- [x] Raw data preserved
+- [x] Processed dataset created
+- [x] Raw-to-clean reconciliation recorded, with every difference explained
+- [x] Warehouse snapshot recorded and checked by the loading notebook
 
 ---
 
 ## Documentation
 
-- [ ] Data Dictionary updated
-- [ ] Cleaning Log complete
-- [ ] Assumption Register updated
-- [ ] Phase documentation complete
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel)
+- [x] Data Dictionary updated
+- [x] Cleaning Log complete
+- [x] Assumption Register updated
+- [x] Phase documentation complete
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel)
 
 ---
 
 # Phase Outcome
 
-Summarize the overall condition of the dataset, the major findings from exploratory work, and confirm readiness to proceed to **Phase 2 — Business Analysis**.
+Phase 1 recorded the source with a warehouse snapshot, built an unchanged raw layer in `p10_ga4` (0.41 GiB) and a clean layer of three views, and reconciled the two with every difference explained. Profiling and quality checks settled the session key, the traffic-medium field (first-touch, under the 95% rule), the order definition and a 1-second ordering tolerance, and added a cart-optional sensitivity funnel for the 4,766 checkout sessions without a cart event. The clean layer is ready for Phase 2, with the risks listed under Data Risks.
 
 ---
