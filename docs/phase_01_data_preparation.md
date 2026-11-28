@@ -97,7 +97,7 @@ Summary: 906 `purchase` events have no real `transaction_id` (23 NULL, 883 `(not
 
 ## Outliers
 
-Summary: assessed with the EDA, from the distributions of order revenue and of events per session.
+Summary: events per session have a median of 5, a 90th percentile of 22, a 99th percentile of 125 and a maximum of 1,007; 3,580 sessions have more than 125 events. They are kept unchanged: the funnel counts each session once, so a long session carries no more weight than a short one. Order revenue over 5,372 orders has a median of $44, a mean of $63.41, a 99th percentile of $362 and a maximum of $1,530; 129 orders (2.4%) are above Q3 + 3 × IQR ($254). They are kept unchanged: revenue and average order value are supporting metrics, and the median order value is reported next to the mean. Evidence: `outputs/eda_events_per_session.csv`, `outputs/eda_order_revenue.csv`.
 
 ---
 
@@ -176,77 +176,54 @@ Confirm supporting documentation has been maintained throughout this phase.
 
 ## Univariate Analysis
 
-Summarize key distributional characteristics.
-
--
-
--
-
--
+- Sessions by device category: desktop 208,942 (58.02%), mobile 143,185 (39.76%), tablet 8,002 (2.22%); every session has one device category (`outputs/eda_device_sessions.csv`).
+- Events per session are right-skewed: median 5, 75th percentile 9, 90th percentile 22, maximum 1,007 (`outputs/eda_events_per_session.csv`).
+- Order revenue is right-skewed: median $44, 75th percentile $80, mean $63.41, maximum $1,530 (`outputs/eda_order_revenue.csv`).
+- Purchased items cover 810 item IDs in 22 categories, with prices from $1 to $120 and 1 to 160 units per item line; 448 item lines have no ID, name, price or quantity, and 678 have no category (`outputs/eda_item_fields.csv`).
 
 ---
 
 ## Bivariate Analysis
 
-Summarize important relationships identified between variables.
-
--
-
--
-
--
+- Sessions per day follow a weekly cycle: about 4,600 on an average Tuesday or Wednesday and about 3,000 on an average Saturday or Sunday. The busiest day is 8 December 2020 (7,588 sessions) (`outputs/eda_daily.csv`).
+- Orders per day rise through November, are highest from 8 to 16 December (160 on 11 December), and run between 13 and 67 a day from 20 December to 15 January. Within the Black Friday and Cyber Monday weeks the highest is 139 (30 November).
 
 ---
 
 ## Multivariate Analysis (if applicable)
 
-Summarize higher-order relationships explored during EDA.
-
--
-
--
-
--
+Not carried out in Phase 1: segment comparisons at the funnel steps are Phase 2 and Phase 4 work under the Analysis Rules.
 
 ---
 
 # Initial Observations
 
-Record observations supported directly by the data.
-
-These observations should describe patterns rather than explain causes.
-
--
-
--
-
--
+- The highest order days (8 to 16 December) fall after the Black Friday and Cyber Monday weeks set for the seasonal sensitivity check, not inside them.
+- Orders per day vary more across the window than sessions per day: from mid-December to mid-January, sessions stay around 2,300 to 6,000 a day while orders drop to between 13 and 67.
+- Tablet sessions are 2.22% of all sessions.
+- Daily session counts add up to 360,974, more than the 360,129 sessions, because a session that runs past midnight is counted on both days.
 
 ---
 
 # Initial Hypotheses
 
-Document hypotheses generated during exploration.
+These guide Phase 2 and are not findings.
 
-These should guide later analysis and should **not** be presented as conclusions.
-
--
-
--
-
--
+- Session conversion rate differs between weeks, highest in mid-December and lowest from late December to mid-January (tested with the weekly trend in Phase 2).
+- Tablet sessions fall below the 400-session minimum at the later funnel steps, so tablet is reported descriptively there (checked in Phase 2).
+- The cart-optional funnel ranks a different step first from the primary funnel, because of the 4,766 checkout sessions without a cart event (tested in Phase 2).
 
 ---
 
 # Data Risks
 
-Identify risks that may influence interpretation or later modelling.
-
--
-
--
-
--
+- The sample is obfuscated: figures describe the sample, not the store.
+- 4,766 sessions reach checkout with no cart event recorded before it; the data does not show why.
+- Placeholder medium values cover 21.2% of events (`<Other>` 13.91%, `(data deleted)` 7.31%), so medium comparisons cover the remaining sessions only.
+- 906 purchases have no real transaction ID (8.79% of purchase revenue), and repeats among them cannot be detected.
+- The seasonal sensitivity window does not contain the highest order days; the weekly trend in Phase 2 shows that period openly.
+- Daily views count sessions that cross midnight on two days; Phase 2 assigns each session to the day of its first event.
+- 448 purchased item lines have no ID, name, price or quantity, which limits revenue by item and category.
 
 ---
 
@@ -263,12 +240,12 @@ Identify risks that may influence interpretation or later modelling.
 # Phase Deliverables
 
 - [ ] Clean dataset
-- [ ] Data Dictionary updated
-- [ ] Cleaning Log updated
-- [ ] Assumption Register updated
-- [ ] EDA completed
-- [ ] Initial observations documented
-- [ ] Initial hypotheses documented
+- [x] Data Dictionary updated
+- [x] Cleaning Log updated
+- [x] Assumption Register updated
+- [x] EDA completed
+- [x] Initial observations documented
+- [x] Initial hypotheses documented
 
 ---
 
@@ -321,6 +298,12 @@ Identify risks that may influence interpretation or later modelling.
 - **Decision:** order revenue (`purchase_revenue_in_usd`) is used for totals; item revenue is used only to split revenue across items and categories.
 - **Alternatives considered:** correcting one field to match the other, for which the data gives no basis.
 - **How to read the result:** item and category shares can differ from order totals by about $1 on 18.6% of orders.
+
+### Outliers kept unchanged
+
+- **Decision:** long sessions and high-revenue orders are kept with no flag. Extreme orders were counted with the Q3 + 3 × IQR rule (above $254: 129 orders).
+- **Alternatives considered:** removing or capping them, which would hide real recorded sessions and orders; a flag for a revenue sensitivity check, not needed because no decision rests on revenue.
+- **How to read the result:** the funnel counts sessions, not events, so session length does not affect it; average order value is read together with the median order value.
 
 ---
 

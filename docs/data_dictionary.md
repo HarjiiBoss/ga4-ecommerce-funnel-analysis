@@ -36,7 +36,7 @@ Reference for every column in the project tables. Updated whenever a variable is
 | `events_clean.ga_session_id` | INTEGER | Session identifier, unique within a user | 349,545 values | None | Taken from the integer field of the `ga_session_id` parameter | Unique only together with `user_pseudo_id` |
 | `events_clean.session_key` | STRING | One visit | 360,129 values | None | Added | Engineered Variables |
 | `events_clean.ga_session_number` | INTEGER | Count of the user's sessions so far | 1 to 154 | None | Taken from the integer field of the `ga_session_number` parameter | 1 = new, above 1 = returning (Analysis Rules) |
-| `events_clean.device_category` | STRING | Type of device | 3 values (listed in the EDA) | None | None | No NULL, empty or `<Other>` values |
+| `events_clean.device_category` | STRING | Type of device | `desktop`, `mobile`, `tablet` | None | None | One category per session; no NULL, empty or `<Other>` values |
 | `events_clean.first_touch_medium` | STRING | How the user first arrived at the store | `organic`, `(none)`, `referral`, `cpc`, `<Other>`, `(data deleted)` | None | Placeholders kept and flagged | User's first acquisition, not the session's source |
 | `events_clean.country` | STRING | Country of the visit | 109 values | None | None | No NULL, empty or `<Other>` values |
 | `events_clean.transaction_id` | STRING | Order identifier on purchase events | 4,451 real IDs | NULL on every non-purchase event and on 906 purchase events | `(not set)` set to NULL | |
@@ -54,9 +54,9 @@ Reference for every column in the project tables. Updated whenever a variable is
 | `purchase_items_clean.event_ts` | TIMESTAMP | Moment of the purchase event | UTC | | Converted from microseconds | |
 | `purchase_items_clean.user_pseudo_id` | STRING | Browser or device that purchased | | | None | |
 | `purchase_items_clean.transaction_id` | STRING | Order identifier | | | `(not set)` set to NULL | |
-| `purchase_items_clean.item_id`, `item_name`, `item_category` | STRING | The product bought | | Not yet profiled | None | Profiled in the EDA |
-| `purchase_items_clean.price_in_usd` | FLOAT | Unit price | US dollars | Not yet profiled | None | |
-| `purchase_items_clean.quantity` | INTEGER | Units bought | | Not yet profiled | None | |
+| `purchase_items_clean.item_id`, `item_name`, `item_category` | STRING | The product bought | 810 item IDs; 22 categories | 448 lines without ID or name; 678 without category | None | |
+| `purchase_items_clean.price_in_usd` | FLOAT | Unit price | US dollars, 1 to 120 | 448 lines | None | |
+| `purchase_items_clean.quantity` | INTEGER | Units bought | 1 to 160 | 448 lines | None | |
 | `purchase_items_clean.item_revenue_in_usd` | FLOAT | Revenue of the item line | US dollars | None for items of single-event orders | None | Used only to split revenue across items and categories; differs from order revenue by about $1 on 18.6% of orders |
 
 ---
@@ -79,7 +79,7 @@ Reference for every column in the project tables. Updated whenever a variable is
 |----------|------------|------|
 | `event_name` | `page_view`, `user_engagement`, `scroll`, `view_item`, `session_start`, `first_visit`, `view_promotion`, `add_to_cart`, `begin_checkout`, `select_item`, `view_search_results`, `add_shipping_info`, `add_payment_info`, `select_promotion`, `purchase`, `click`, `view_item_list` | Counts in `outputs/profile_event_names.csv` |
 | `first_touch_medium` | `organic`, `(none)`, `referral`, `cpc`, `<Other>`, `(data deleted)` | The last two are placeholders, reported descriptively |
-| `device_category` | 3 values | Names and counts in the EDA |
+| `device_category` | `desktop`, `mobile`, `tablet` | Sessions in `outputs/eda_device_sessions.csv` |
 | `country` | 109 values | Segment sizes checked in Phase 2 (A-001) |
 
 ---
