@@ -1,0 +1,2 @@
+purchase_events,purchases_without_real_id,purchases_without_revenue,revenue_on_other_events,distinct_real_ids,ids_on_several_purchases,purchase_events_involved,most_purchases_per_id
+5692,906,0,0,4451,326,661,4
