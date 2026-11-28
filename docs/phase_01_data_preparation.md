@@ -77,53 +77,51 @@ The fields this project uses are copied unchanged into two raw-layer tables in t
 
 # Data Quality Assessment
 
-Evaluate data quality before making any changes.
-
 ## Missing Values
 
-Summary: `user_id` is empty on every event. The session-level `medium` is NULL on 66.5% of events, and 68.54% of sessions carry one, below the 95% rule, so the first-touch medium is used for segments. `purchase_revenue_in_usd` is filled on 5,692 events; the number of `purchase` events is also 5,692, and whether they are the same events is checked with the transaction checks. Placeholder values beyond Google's documentation were found: `(data deleted)` in both medium fields, and `(not set)` as the only `transaction_id` value on 740,640 non-purchase events, treated as missing in the clean layer. `<Other>` is 13.91% of `first_touch_medium` events. `country` and `device_category` have no NULL, empty or `<Other>` values. Evidence: `outputs/profile_field_fill.csv`, `outputs/profile_values_*.csv`, `outputs/profile_transaction_id_by_event.csv`, `outputs/profile_session_medium.csv`.
+Summary: `user_id` is empty on every event. The session-level `medium` is NULL on 66.5% of events, and 68.54% of sessions carry one, below the 95% rule, so the first-touch medium is used for segments. `purchase_revenue_in_usd` is filled on exactly the 5,692 `purchase` events and on no other event. Placeholder values beyond Google's documentation were found: `(data deleted)` in both medium fields, and `(not set)` as the only `transaction_id` value on 740,640 non-purchase events, treated as missing in the clean layer. `<Other>` is 13.91% of `first_touch_medium` events. `country` and `device_category` have no NULL, empty or `<Other>` values. Evidence: `outputs/profile_field_fill.csv`, `outputs/profile_values_*.csv`, `outputs/profile_transaction_id_by_event.csv`, `outputs/profile_session_medium.csv`, `outputs/quality_transactions.csv`.
 
 ---
 
 ## Duplicate Records
 
-Summary:
+Summary: no event is duplicated, either as an identical row or as a repeated user, session, timestamp and event name (`outputs/quality_duplicates.csv`). 326 real transaction IDs appear on more than one `purchase` event (661 events, at most 4 per ID). For 311 of them the events share one user, one session and one revenue value and are a median 0.036 seconds apart, so each is one order recorded more than once and is counted once. The other 15 span different users or sessions and are kept as separate orders (`outputs/quality_repeated_transaction_ids.csv`).
 
 ---
 
 ## Invalid Values
 
-Summary:
+Summary: 906 `purchase` events have no real `transaction_id` (23 NULL, 883 `(not set)`). They carry $31,817 of the $362,165 purchase revenue recorded in the sample (8.79%), so each is kept as its own order rather than dropped (`outputs/quality_purchases_without_id.csv`).
 
 ---
 
 ## Outliers
 
-Summary:
+Summary: assessed with the EDA, from the distributions of order revenue and of events per session.
 
 ---
 
 ## Inconsistent Categories
 
-Summary:
+Summary: the medium fields mix channel values with placeholders (`<Other>`, `(data deleted)`); placeholder levels are reported descriptively and kept out of the corrected comparisons (PROJECT_INFO.md → Analysis Rules).
 
 ---
 
 ## Timestamp Integrity
 
-Summary:
+Summary: `event_date` runs from 2020-11-01 to 2021-01-31 and matches the UTC date of `event_timestamp` on every event, so dates are in UTC (`outputs/quality_dates.csv`). 5,272 sessions (1.46%) have no `session_start` event and 105 have more than one (`outputs/quality_session_start.csv`), which supports starting the funnel from all sessions. Funnel event order (`outputs/quality_funnel_order.csv`, `outputs/quality_out_of_order_gaps.csv`): in 4,023 sessions every `add_shipping_info` event is logged before the first `begin_checkout`, 4,013 of them within 1 second (median 0.001 seconds), so the events were recorded out of order within the same moment; a 1-second tolerance is applied. In 541 sessions every `begin_checkout` comes before the first `add_to_cart`, with gaps of a minute or more (median 62 seconds); these are not timing artefacts and are left as recorded. 5,145 sessions have `begin_checkout` with no `add_to_cart` in the session; for 4,766 of them the user has no `add_to_cart` event before it in any session (`outputs/quality_checkout_without_cart.csv`).
 
 ---
 
 ## Potential Data Leakage
 
-Summary:
+Summary: not applicable; the project builds no predictive model, so no variable is used to predict an outcome it was derived from.
 
 ---
 
 ## Other Data Quality Issues
 
-Summary:
+Summary: for 4,125 orders with a single `purchase` event, every order has items in `purchase_items_raw`. Order revenue matches the sum of item revenue within one cent for 3,356 and differs for 769 (18.6%), with the order higher in 413 and lower in 356; the median and the 90th-percentile difference are both $1.00, a median of 1.5% of the order (`outputs/quality_revenue_vs_items.csv`, `outputs/quality_revenue_differences.csv`). Order revenue is used for totals and item revenue only to split revenue across items and categories.
 
 ---
 
@@ -292,6 +290,30 @@ Identify risks that may influence interpretation or later modelling.
 - **Decision:** `(not set)` in `transaction_id` is treated as missing in the clean layer, and placeholder segment levels (`<Other>`, `(data deleted)`, `(not set)`) are reported descriptively, outside the corrected comparisons. The raw layer keeps every value as it is.
 - **Alternatives considered:** keeping `(not set)` as a value would count 740,640 non-purchase events as one transaction; comparing placeholder levels would add comparisons that no team can act on.
 - **How to read the result:** transaction counts include real IDs only; medium comparisons cover `organic`, `(none)`, `referral` and `cpc`, and the placeholder groups are shown with their sizes.
+
+### Ordering tolerance for the funnel
+
+- **Decision:** a funnel step counts if its event is no earlier than 1 second before the first event of the previous step in the same session.
+- **Alternatives considered:** strict order, which would drop 4,013 sessions at `add_shipping_info` because of events recorded out of order within the same second; a 5-second tolerance, which adds 6 sessions for a looser test.
+- **How to read the result:** step counts are not reduced by recording order. Steps out of order by more than a second (541 sessions with checkout a minute or more before the cart) are left as recorded.
+
+### Cart-optional sensitivity funnel
+
+- **Decision:** the funnel is also computed with `add_to_cart` optional, and the step ranking from both funnels is reported.
+- **Alternatives considered:** making the cart optional in the primary funnel, which would change a metric fixed in Phase 0 after funnel-shaped counts were seen.
+- **How to read the result:** if both funnels rank the same step first, the result does not depend on the 4,766 checkout sessions without a cart event; if they differ, the cart and checkout steps are reported as a tracking question.
+
+### Orders and revenue
+
+- **Decision:** an order is one real `transaction_id` within one user and session, or one `purchase` event without a real ID; revenue is summed over orders.
+- **Alternatives considered:** summing over distinct `transaction_id` values, as first defined, would drop the 8.79% of revenue on purchases without a real ID; summing over purchase events would count 311 duplicated orders more than once.
+- **How to read the result:** revenue and average order value count each order once. Repeats among purchases without a real ID cannot be detected.
+
+### Order revenue and item revenue
+
+- **Decision:** order revenue (`purchase_revenue_in_usd`) is used for totals; item revenue is used only to split revenue across items and categories.
+- **Alternatives considered:** correcting one field to match the other, for which the data gives no basis.
+- **How to read the result:** item and category shares can differ from order totals by about $1 on 18.6% of orders.
 
 ---
 
