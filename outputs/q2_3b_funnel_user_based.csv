@@ -1,0 +1,8 @@
+step,users,step_conversion_pct,drop_off_pct,users_lost,rank_by_lost
+all_users,270154,,,,
+view_item,61252,22.67,77.33,208902,1
+add_to_cart,12539,20.47,79.53,48713,2
+begin_checkout,5656,45.11,54.89,6883,3
+add_shipping_info,5656,100.0,0.0,0,6
+add_payment_info,3654,64.6,35.4,2002,4
+purchase,2915,79.78,20.22,739,5

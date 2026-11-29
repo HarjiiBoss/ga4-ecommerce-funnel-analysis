@@ -247,4 +247,4 @@ Proceed only when:
 
 # Notes
 
-Use this section to capture additional observations, stakeholder discussions, analytical decisions, or ideas for subsequent phases.
+Charts from Phase 2 onwards follow Chart Selection and are registered in `docs/charts.md`, as set out in Data Analysis Playbook v3.6.8 (Part IV → Chart Selection; `tools/check_charts.py`). The project was created with v3.6.4 and keeps that as its recorded version.

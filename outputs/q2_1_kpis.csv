@@ -1,0 +1,10 @@
+kpi,value,numerator,denominator
+Sessions,360129.0,,
+Users,270154.0,,
+Session conversion rate (%),1.35,4848.0,360129.0
+Orders,5372.0,,
+Purchasing users,4419.0,,
+Share of users who purchased (%),1.64,4419.0,270154.0
+Revenue recorded in the sample (USD),340647.0,,
+Average order value (USD),63.41,340647.0,5372.0
+Median order value (USD),44.0,,
