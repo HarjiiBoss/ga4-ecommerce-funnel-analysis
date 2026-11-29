@@ -78,9 +78,9 @@ country,Georgia,False,158,29,5,18.35,21.39,-3.04,-14.2,3.16,True
 country,Belarus,False,155,33,1,21.29,21.39,-0.1,-0.5,0.65,True
 country,Latvia,False,153,25,2,16.34,21.39,-5.05,-23.6,1.31,True
 country,Nepal,False,150,27,0,18.0,21.39,-3.39,-15.8,0.0,True
-country,Qatar,False,147,35,1,23.81,21.39,2.42,11.3,0.68,True
-country,Palestine,False,147,34,2,23.13,21.39,1.74,8.1,1.36,True
 country,Cambodia,False,147,47,1,31.97,21.38,10.59,49.5,0.68,True
+country,Palestine,False,147,34,2,23.13,21.39,1.74,8.1,1.36,True
+country,Qatar,False,147,35,1,23.81,21.39,2.42,11.3,0.68,True
 country,El Salvador,False,146,33,3,22.6,21.39,1.21,5.7,2.05,True
 country,Azerbaijan,False,144,31,0,21.53,21.39,0.14,0.7,0.0,True
 country,Venezuela,False,144,22,1,15.28,21.39,-6.11,-28.6,0.69,True
@@ -95,8 +95,8 @@ country,Mongolia,False,100,23,2,23.0,21.39,1.61,7.5,2.0,True
 country,Albania,False,99,19,1,19.19,21.39,-2.2,-10.3,1.01,True
 country,Panama,False,97,26,1,26.8,21.39,5.41,25.3,1.03,True
 country,Bolivia,False,91,15,2,16.48,21.39,-4.91,-23.0,2.2,True
-country,Macao,False,88,14,2,15.91,21.39,-5.48,-25.6,2.27,True
 country,Armenia,False,88,27,1,30.68,21.38,9.3,43.5,1.14,True
+country,Macao,False,88,14,2,15.91,21.39,-5.48,-25.6,2.27,True
 country,Oman,False,83,10,0,12.05,21.39,-9.34,-43.7,0.0,True
 country,Bahamas,False,81,16,1,19.75,21.39,-1.64,-7.7,1.23,True
 country,Bosnia & Herzegovina,False,81,12,1,14.81,21.39,-6.58,-30.8,1.23,True

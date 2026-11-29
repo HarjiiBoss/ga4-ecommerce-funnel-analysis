@@ -8,3 +8,6 @@ Share of users who purchased (%),1.64,4419.0,270154.0
 Revenue recorded in the sample (USD),340647.0,,
 Average order value (USD),63.41,340647.0,5372.0
 Median order value (USD),44.0,,
+Orders with $0 revenue,450.0,,
+Average order value excluding $0 orders (USD),69.21,340647.0,4922.0
+Median order value excluding $0 orders (USD),48.0,,

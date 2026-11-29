@@ -21,10 +21,13 @@ status show gaps at that step that meet the Analysis Rules?
 Notes
 -----
 - Reads the clean-layer views built by sql/01_data_preparation.sql.
-- Each query is repeated in notebooks/03_business_analysis.ipynb under the
-  same number, where its result is printed and saved to outputs/.
+- notebooks/03_business_analysis.ipynb reads each query from this file by
+  its number, runs it, prints the result and saves it to outputs/.
 - Descriptive only: no p-values or confidence intervals. The segment tests
   under the Analysis Rules belong to Phase 4.
+- The notebook finds each query by its numbered comment and ends it at the
+  first line that ends in a semicolon, so only a query's last line may end
+  with one (comments inside a query must not).
 
 ===============================================================================
 */
@@ -240,7 +243,137 @@ SELECT
     COUNTIF(has_purchase) AS sessions_with_purchase
 FROM by_dimension
 GROUP BY dimension, level
-ORDER BY dimension, sessions DESC;
+-- level breaks ties between equal session counts, so the rows come back in the same order on every run.
+ORDER BY dimension, sessions DESC, level;
+
+-- 2.5 How do sessions, session conversion, orders and revenue move week by
+--     week? Weeks run Monday to Sunday; a session counts in the week of its
+--     first event. The first week (starting 26 October 2020) holds only
+--     1 November, so it is partial; days_in_window shows this.
+WITH weekly_sessions AS (
+    SELECT
+        DATE_TRUNC(session_date, WEEK(MONDAY)) AS week_start,
+        COUNT(DISTINCT session_date) AS days_in_window,
+        COUNT(*) AS sessions,
+        COUNTIF(has_purchase) AS sessions_with_purchase
+    FROM p10_ga4.sessions
+    GROUP BY week_start
+),
+weekly_orders AS (
+    SELECT
+        DATE_TRUNC(DATE(order_ts), WEEK(MONDAY)) AS week_start,
+        COUNT(*) AS orders,
+        SUM(order_revenue_usd) AS revenue_usd
+    FROM p10_ga4.orders
+    GROUP BY week_start
+)
+SELECT
+    s.week_start,
+    s.days_in_window,
+    s.sessions,
+    s.sessions_with_purchase,
+    IFNULL(o.orders, 0) AS orders,
+    IFNULL(o.revenue_usd, 0) AS revenue_usd
+FROM weekly_sessions AS s
+LEFT JOIN weekly_orders AS o USING (week_start)   -- LEFT JOIN keeps a week with no orders
+ORDER BY s.week_start;
+
+-- 2.5b How large are orders week by week? Orders, average and median order
+--      value per week, to check whether the change in weekly revenue follows
+--      the number of orders or the size of each order.
+SELECT
+    DATE_TRUNC(DATE(order_ts), WEEK(MONDAY)) AS week_start,
+    COUNT(*) AS orders,
+    ROUND(AVG(order_revenue_usd), 2) AS average_order_value_usd,
+    APPROX_QUANTILES(order_revenue_usd, 100)[OFFSET(50)] AS median_order_value_usd,   -- approximate median
+    COUNTIF(order_revenue_usd < 20) AS orders_under_20_usd,
+    COUNTIF(order_revenue_usd = 0) AS zero_revenue_orders
+FROM p10_ga4.orders
+GROUP BY week_start
+ORDER BY week_start;
+
+-- 2.6 Of the new users in each weekly cohort, how many have any event in
+--     week N after their first visit? (PROJECT_INFO.md → Week-N retention.)
+--     Cohort: the Monday-to-Sunday week of the user's first_visit event.
+--     Week N: days 7N to 7N+6 after the first-visit date (week 0 holds the
+--     first visit itself). Users with no first_visit event in the window are
+--     not new in this sample and are left out. Which cells are observable is
+--     worked out in the notebook from each cohort's last first-visit date.
+WITH first_visits AS (
+    SELECT user_pseudo_id, MIN(event_date) AS first_date
+    FROM p10_ga4.events_clean
+    WHERE event_name = 'first_visit'
+    GROUP BY user_pseudo_id
+),
+active_days AS (
+    SELECT DISTINCT user_pseudo_id, event_date
+    FROM p10_ga4.events_clean
+),
+cohorts AS (
+    SELECT
+        DATE_TRUNC(first_date, WEEK(MONDAY)) AS cohort_week,
+        COUNT(*) AS cohort_users,
+        MAX(first_date) AS last_first_visit
+    FROM first_visits
+    GROUP BY cohort_week
+),
+retained AS (
+    SELECT
+        DATE_TRUNC(f.first_date, WEEK(MONDAY)) AS cohort_week,
+        DIV(DATE_DIFF(a.event_date, f.first_date, DAY), 7) AS week_n,   -- DIV is whole-number division
+        COUNT(DISTINCT f.user_pseudo_id) AS retained_users
+    FROM first_visits AS f
+    JOIN active_days AS a
+      ON a.user_pseudo_id = f.user_pseudo_id AND a.event_date >= f.first_date
+    GROUP BY cohort_week, week_n
+)
+SELECT
+    c.cohort_week,
+    c.cohort_users,
+    c.last_first_visit,
+    r.week_n,
+    r.retained_users
+FROM cohorts AS c
+JOIN retained AS r USING (cohort_week)
+ORDER BY c.cohort_week, r.week_n;
+
+-- 2.7a How is the item revenue recorded in the sample spread across item
+--      categories? Items of an order recorded more than once are counted once:
+--      for a real transaction ID, only the items on the user's first purchase
+--      event for that ID are kept. Item revenue is used only for these shares
+--      (cleaning log: order and item revenue differ by about $1 on 18.6% of
+--      orders).
+WITH items AS (
+    SELECT
+        IFNULL(NULLIF(item_category, ''), '(missing)') AS item_category,
+        item_revenue_in_usd,
+        quantity,
+        transaction_id,
+        event_ts,
+        -- Earliest purchase event of this ID for this user; NULL IDs are not grouped together.
+        IF(transaction_id IS NULL, event_ts,
+           MIN(event_ts) OVER (PARTITION BY transaction_id, user_pseudo_id)) AS first_event_ts
+    FROM p10_ga4.purchase_items_clean
+)
+SELECT
+    item_category,
+    COUNT(*) AS item_lines,
+    SUM(quantity) AS units,
+    SUM(item_revenue_in_usd) AS item_revenue_usd
+FROM items
+WHERE event_ts = first_event_ts
+GROUP BY item_category
+ORDER BY item_revenue_usd DESC;
+
+-- 2.7b How many orders and how much revenue recorded in the sample does each
+--      purchasing user have? One row per purchasing user; concentration and
+--      repeat purchasing are worked out in the notebook.
+SELECT
+    user_pseudo_id,
+    COUNT(*) AS orders,
+    SUM(order_revenue_usd) AS revenue_usd
+FROM p10_ga4.orders
+GROUP BY user_pseudo_id;
 
 -- =============================================================================
 -- Section 3 — Validation
