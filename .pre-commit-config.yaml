@@ -33,3 +33,11 @@ repos:
         language: system
         files: ^(README\.md|docs/)
         pass_filenames: false
+      # Every kept chart is in docs/charts.md; no 3D charts; bar charts start at zero.
+      - id: check-charts
+        name: charts (playbook)
+        entry: python3 tools/check_charts.py
+        language: system
+        files: (\.ipynb$|\.py$|^docs/charts\.md$|^(outputs|reports|tableau)/)
+        exclude: ^tools/
+        pass_filenames: false
