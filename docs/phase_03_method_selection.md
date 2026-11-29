@@ -168,10 +168,6 @@ The remaining question is whether segment gaps at `view_item` are larger than ch
 
 # Methods Explained
 
-<!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in financial-model-foundation. Delete the example block if the phase used none. -->
-
-# Methods Explained
-
 ### Difference in proportions with user-clustered standard errors
 
 - **Decision:** each comparison is the regression $\text{viewed}_i = \beta_0 + \beta_1 \cdot \text{in\_level}_i + \varepsilon_i$, fitted by OLS. With one 0/1 predictor, $\hat{\beta}_1 = \hat{p}_{\text{level}} - \hat{p}_{\text{rest}}$, the gap in proportions. Standard errors are cluster-robust, grouped by `user_pseudo_id` (`statsmodels`, `cov_type="cluster"`), and the naive standard error is reported next to them.

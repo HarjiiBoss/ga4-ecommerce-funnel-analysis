@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-**Status:** Phase 3 complete (method selected). Findings will be added when the project is complete.
+> **Status:** Phase 3 complete (method selected). Findings will be added when the project is complete.
 
 ---
 
