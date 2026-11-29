@@ -9,9 +9,9 @@
 | Project | GA4 E-Commerce Funnel & Retention Analysis |
 | Repository | ga4-ecommerce-funnel-analysis |
 | Phase | Phase 2 — Business Analysis |
-| Status | In Progress |
+| Status | Complete |
 | Started | 2026-11-28 |
-| Completed | |
+| Completed | 2026-11-29 |
 | Analyst | Taofeek Salami |
 | Last Updated | 2026-11-29 |
 
@@ -243,16 +243,16 @@ None is kept yet, so `docs/charts.md` has no rows; kept charts get a finding tit
 
 Proceed only when:
 
-- [ ] Primary business questions have been answered descriptively.
-- [ ] Findings are supported by analytical evidence.
-- [ ] Business metrics have been documented, each with its unit of analysis, denominator and time window.
-- [ ] Plausibility checks passed: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated.
-- [ ] Each metric's name matches its definition (rate or share, lost or at risk).
-- [ ] No segment defined using the outcome is described as predicting it.
-- [ ] Remaining unanswered questions have been identified.
-- [ ] Any need for advanced analytical methods has been clearly justified.
-- [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] `python3 tools/check_phase.py 2` passes (includes every notebook run from a fresh kernel)
+- [x] Primary business questions have been answered descriptively.
+- [x] Findings are supported by analytical evidence.
+- [x] Business metrics have been documented, each with its unit of analysis, denominator and time window.
+- [x] Plausibility checks passed: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated.
+- [x] Each metric's name matches its definition (rate or share, lost or at risk).
+- [x] No segment defined using the outcome is described as predicting it.
+- [x] Remaining unanswered questions have been identified.
+- [x] Any need for advanced analytical methods has been clearly justified.
+- [x] Methods Explained filled in for every method, rule or definition used in this phase
+- [x] `python3 tools/check_phase.py 2` passes (includes every notebook run from a fresh kernel)
 
 ---
 
