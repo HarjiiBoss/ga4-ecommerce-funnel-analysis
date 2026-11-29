@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-> **Status:** Phase 2 complete (descriptive analysis). Findings will be added when the project is complete.
+> **Status:** Phase 3 complete (method selected). Findings will be added when the project is complete.
 
 ---
 
@@ -47,7 +47,7 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 - [x] Phase 0 — Scoping & Project Setup
 - [x] Phase 1 — Data Loading, Cleaning & Exploration
 - [x] Phase 2 — Business Analysis
-- [ ] Phase 3 — Analytical Method Selection
+- [x] Phase 3 — Analytical Method Selection
 - [ ] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
 
@@ -108,6 +108,7 @@ ga4-ecommerce-funnel-analysis/
 | [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: decisions, setup, issues and exit checklist |
 | [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: provenance, profiling, quality checks, cleaning, reconciliation and EDA |
 | [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: KPIs, funnels, segments, trend, retention, revenue and findings |
+| [docs/phase_03_method_selection.md](docs/phase_03_method_selection.md) | Phase 3 record: method, comparison family, sensitivity checks and validation plan |
 | [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
