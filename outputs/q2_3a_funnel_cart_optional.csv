@@ -1,0 +1,7 @@
+step,sessions,step_conversion_pct,drop_off_pct,sessions_lost,rank_by_lost
+all_sessions,360129,,,,
+view_item,77020,21.39,78.61,283109,1
+begin_checkout,10807,14.03,85.97,66213,2
+add_shipping_info,10796,99.9,0.1,11,5
+add_payment_info,6589,61.03,38.97,4207,3
+purchase,4687,71.13,28.87,1902,4

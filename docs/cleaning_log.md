@@ -119,6 +119,7 @@ No event rows were removed: `events_clean` has the same 4,295,584 rows as the ra
 - In 541 sessions `begin_checkout` is logged a minute or more (median 62 seconds) before the first `add_to_cart`.
 - 5,272 sessions (1.46%) have no `session_start` event.
 - Order revenue and item revenue differ by about $1 on 18.6% of single-event orders.
+- 450 orders (8.4%) have $0 revenue recorded, 240 of them in the week from 25 January 2021 (70% of that week's orders). Phase 1 checked that every purchase event has a revenue value but not whether the value is zero; found in Phase 2 (`outputs/q2_5b_order_size_by_week.csv`). Kept as recorded; order value is reported with and without them.
 
 ---
 
