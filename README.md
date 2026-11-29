@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-> **Status:** Phase 0 complete. Findings will be added when the project is complete.
+> **Status:** Phase 2 complete (descriptive analysis). Findings will be added when the project is complete.
 
 ---
 
@@ -36,7 +36,7 @@ Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PR
 | Source | BigQuery public dataset `bigquery-public-data.ga4_obfuscated_sample_ecommerce`, published by Google |
 | Contents | Obfuscated GA4 event export for the Google Merchandise Store, one table per day, 1 November 2020 to 31 January 2021 (dataset documentation) |
 | Licence | No dataset-specific licence is stated in Google's documentation; the documentation page itself is under Creative Commons Attribution 4.0 |
-| Size | Recorded in Phase 1 by the Warehouse Snapshot Check |
+| Size | Recorded in `data/raw/WAREHOUSE_SNAPSHOT.csv` (one row per daily table, with its row count) |
 
 The data stays in BigQuery and is not stored in this repository. Every figure describes the obfuscated sample, not the store's actual performance.
 
@@ -45,8 +45,8 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 # Progress
 
 - [x] Phase 0 — Scoping & Project Setup
-- [ ] Phase 1 — Data Loading, Cleaning & Exploration
-- [ ] Phase 2 — Business Analysis
+- [x] Phase 1 — Data Loading, Cleaning & Exploration
+- [x] Phase 2 — Business Analysis
 - [ ] Phase 3 — Analytical Method Selection
 - [ ] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
@@ -69,6 +69,9 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
    gcloud auth application-default login
    ```
 4. Run `notebooks/00_connection_check.ipynb` to check the connection, the cost cap and the source location.
+5. Run `notebooks/01_data_loading.ipynb`. Its first run writes `data/raw/WAREHOUSE_SNAPSHOT.csv`; later runs stop if a source table was added, removed or changed size. It then creates the `p10_ga4` dataset (location US) and copies the fields the project uses, unchanged, into `events_raw` and `purchase_items_raw`. The events build scans more than the default 1 GB cap, so it runs with its own 2 GB cap, set in the notebook; every other query keeps 1 GB. In the BigQuery sandbox these tables expire after 60 days and each build uses part of the lifetime storage allowance, so the notebook skips tables that already exist; set `REBUILD = True` in it to build them again.
+6. Run `notebooks/02_cleaning_eda.ipynb`: profiling and quality checks on the raw layer, the clean-layer views defined in `sql/01_data_preparation.sql`, the raw-to-clean reconciliation (the notebook stops if any difference is unexplained) and the exploratory analysis.
+7. Run `notebooks/03_business_analysis.ipynb`: it creates the `p10_ga4.sessions` view and runs the Phase 2 queries in `sql/02_business_analysis.sql`, saving each result to `outputs/`.
 
 Steps for later phases are added as each phase is completed.
 
@@ -103,6 +106,9 @@ ga4-ecommerce-funnel-analysis/
 |----------|---------|
 | [PROJECT_INFO.md](PROJECT_INFO.md) | Project charter: question, metrics, analysis rules, scope, risks |
 | [docs/phase_00_setup.md](docs/phase_00_setup.md) | Phase 0 record: decisions, setup, issues and exit checklist |
+| [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: provenance, profiling, quality checks, cleaning, reconciliation and EDA |
+| [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: KPIs, funnels, segments, trend, retention, revenue and findings |
+| [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
 | [docs/project_glossary.md](docs/project_glossary.md) | Terms used in the project |
