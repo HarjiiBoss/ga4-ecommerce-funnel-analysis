@@ -21,7 +21,7 @@ Reference for every column in the project tables. Updated whenever a variable is
 
 # Dataset Summary
 
-`events_clean` has one row per event (4,295,584 rows, 360,129 sessions, 270,154 users). `orders` has one row per order (5,372 orders), with each order counted once. `purchase_items_clean` has one row per purchased item (16,003 rows). Phase 2 reads `events_clean` for the funnel, segments and retention, `orders` for revenue and average order value, and `purchase_items_clean` for revenue by item and category.
+`events_clean` has one row per event (4,295,584 rows, 360,129 sessions, 270,154 users). `orders` has one row per order (5,372 orders), with each order counted once; 450 orders carry $0 revenue. `purchase_items_clean` has one row per purchased item (16,003 rows). `sessions` (built in Phase 2 by `sql/02_business_analysis.sql`, query 2.0) has one row per session (360,129 rows): its start, its date (the day of its first event, UTC), its device, first-touch medium, country and new or returning status taken from its first event, and the first and last time of each funnel event. Phase 2 reads `sessions` for the funnel, segments and trend, `events_clean` for retention, `orders` for revenue and order value, and `purchase_items_clean` for revenue by item category.
 
 ---
 
@@ -70,6 +70,7 @@ Reference for every column in the project tables. Updated whenever a variable is
 | `order_key` | STRING | Count each order once | Real ID + session key; or, without a real ID, session key + purchase timestamp | Each value is one order | Purchase events sharing a real ID and session are one order | Repeats among purchases without a real ID cannot be detected |
 | `purchase_events` | INTEGER | Show orders recorded more than once | Number of purchase events behind the order | Above 1: a duplicated order | | |
 | `has_no_real_id` | BOOLEAN | Mark orders without a real transaction ID | `transaction_id` is NULL | TRUE for orders from the 906 purchase events without an ID | | |
+| `sessions.visitor_type` | STRING | New versus returning segment | `new` if the session's `ga_session_number` is 1, otherwise `returning` | Whether the visit is the user's first | `ga_session_number` counts the user's sessions correctly | Counts sessions per browser or device, not per person |
 
 ---
 
