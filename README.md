@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-> **Status:** Phase 3 complete (method selected). Findings will be added when the project is complete.
+> **Status:** Phase 4 complete (segment tests). Findings will be added when the project is complete.
 
 ---
 
@@ -48,7 +48,7 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 - [x] Phase 1 — Data Loading, Cleaning & Exploration
 - [x] Phase 2 — Business Analysis
 - [x] Phase 3 — Analytical Method Selection
-- [ ] Phase 4 — Advanced Analytics & Modelling
+- [x] Phase 4 — Advanced Analytics & Modelling
 - [ ] Phase 5 — Reporting, Communication & Publication
 
 ---
@@ -72,6 +72,7 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 5. Run `notebooks/01_data_loading.ipynb`. Its first run writes `data/raw/WAREHOUSE_SNAPSHOT.csv`; later runs stop if a source table was added, removed or changed size. It then creates the `p10_ga4` dataset (location US) and copies the fields the project uses, unchanged, into `events_raw` and `purchase_items_raw`. The events build scans more than the default 1 GB cap, so it runs with its own 2 GB cap, set in the notebook; every other query keeps 1 GB. In the BigQuery sandbox these tables expire after 60 days and each build uses part of the lifetime storage allowance, so the notebook skips tables that already exist; set `REBUILD = True` in it to build them again.
 6. Run `notebooks/02_cleaning_eda.ipynb`: profiling and quality checks on the raw layer, the clean-layer views defined in `sql/01_data_preparation.sql`, the raw-to-clean reconciliation (the notebook stops if any difference is unexplained) and the exploratory analysis.
 7. Run `notebooks/03_business_analysis.ipynb`: it creates the `p10_ga4.sessions` view and runs the Phase 2 queries in `sql/02_business_analysis.sql`, saving each result to `outputs/`.
+8. Run `notebooks/04_segment_tests.ipynb`: it runs query 4.1 in `sql/04_segment_tests.sql`, tests the 8 segment comparisons and both sensitivity checks, and saves the results to `outputs/`.
 
 Steps for later phases are added as each phase is completed.
 
@@ -109,6 +110,7 @@ ga4-ecommerce-funnel-analysis/
 | [docs/phase_01_data_preparation.md](docs/phase_01_data_preparation.md) | Phase 1 record: provenance, profiling, quality checks, cleaning, reconciliation and EDA |
 | [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: KPIs, funnels, segments, trend, retention, revenue and findings |
 | [docs/phase_03_method_selection.md](docs/phase_03_method_selection.md) | Phase 3 record: method, comparison family, sensitivity checks and validation plan |
+| [docs/phase_04_advanced_analysis.md](docs/phase_04_advanced_analysis.md) | Phase 4 record: segment tests, validation, sensitivity checks, findings and recommendations |
 | [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
