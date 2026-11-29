@@ -204,6 +204,44 @@ WHERE has_purchase
 GROUP BY first_step_not_reached
 ORDER BY first_step_not_reached;
 
+-- 2.4 For each segment, how many sessions are there, how many view an item
+--     (the step with the most sessions lost, 2.2), and how many include a
+--     purchase? One row per segment level, for device, first-touch medium,
+--     new versus returning, and country. The rates and the gap from the rest of
+--     the sessions are computed in the notebook. Descriptive only: the segment
+--     tests under the Analysis Rules are Phase 4.
+WITH s AS (
+    SELECT
+        device_category,
+        first_touch_medium,
+        is_placeholder_medium,
+        visitor_type,
+        country,
+        first_view_item IS NOT NULL AS viewed_item,
+        has_purchase
+    FROM p10_ga4.sessions
+),
+-- One row per session and dimension, so every dimension is counted by the same GROUP BY.
+by_dimension AS (
+    SELECT 'device_category' AS dimension, device_category AS level, FALSE AS is_placeholder, viewed_item, has_purchase FROM s
+    UNION ALL
+    SELECT 'first_touch_medium', first_touch_medium, is_placeholder_medium, viewed_item, has_purchase FROM s
+    UNION ALL
+    SELECT 'visitor_type', visitor_type, FALSE, viewed_item, has_purchase FROM s
+    UNION ALL
+    SELECT 'country', country, FALSE, viewed_item, has_purchase FROM s
+)
+SELECT
+    dimension,
+    level,
+    LOGICAL_OR(is_placeholder) AS is_placeholder,
+    COUNT(*) AS sessions,
+    COUNTIF(viewed_item) AS sessions_viewing_item,
+    COUNTIF(has_purchase) AS sessions_with_purchase
+FROM by_dimension
+GROUP BY dimension, level
+ORDER BY dimension, sessions DESC;
+
 -- =============================================================================
 -- Section 3 — Validation
 -- =============================================================================

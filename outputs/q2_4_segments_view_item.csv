@@ -1,0 +1,121 @@
+dimension,level,is_placeholder,sessions,sessions_viewing_item,sessions_with_purchase,view_rate_pct,rest_view_rate_pct,gap_pp,relative_gap_pct,session_conversion_pct,below_min_size
+country,United States,False,158155,33921,2117,21.45,21.34,0.11,0.5,1.34,False
+country,India,False,33769,7264,449,21.51,21.37,0.14,0.7,1.33,False
+country,Canada,False,26824,5852,390,21.82,21.35,0.47,2.2,1.45,False
+country,United Kingdom,False,11327,2400,151,21.19,21.39,-0.2,-0.9,1.33,False
+country,France,False,7162,1493,102,20.85,21.4,-0.55,-2.6,1.42,False
+country,Spain,False,6667,1388,99,20.82,21.4,-0.58,-2.7,1.48,False
+country,Germany,False,6393,1247,81,19.51,21.42,-1.91,-8.9,1.27,False
+country,China,False,6258,1344,80,21.48,21.39,0.09,0.4,1.28,False
+country,Taiwan,False,6057,1309,80,21.61,21.38,0.23,1.1,1.32,False
+country,Italy,False,4998,1109,55,22.19,21.38,0.81,3.8,1.1,False
+country,Singapore,False,4741,1043,55,22.0,21.38,0.62,2.9,1.16,False
+country,Japan,False,4732,1016,76,21.47,21.39,0.08,0.4,1.61,False
+country,South Korea,False,4523,918,52,20.3,21.4,-1.1,-5.1,1.15,False
+country,Netherlands,False,4073,886,61,21.75,21.38,0.37,1.7,1.5,False
+country,Turkey,False,3646,766,54,21.01,21.39,-0.38,-1.8,1.48,False
+country,Brazil,False,3596,721,55,20.05,21.4,-1.35,-6.3,1.53,False
+country,Australia,False,3341,727,46,21.76,21.38,0.38,1.8,1.38,False
+country,Indonesia,False,3244,653,26,20.13,21.4,-1.27,-5.9,0.8,False
+country,Poland,False,3142,655,50,20.85,21.39,-0.54,-2.5,1.59,False
+country,Mexico,False,3031,673,42,22.2,21.38,0.82,3.8,1.39,False
+country,(not set),False,2882,608,34,21.1,21.39,-0.29,-1.4,1.18,False
+country,Russia,False,2336,539,40,23.07,21.38,1.69,7.9,1.71,False
+country,Hong Kong,False,2208,507,33,22.96,21.38,1.58,7.4,1.49,False
+country,Ireland,False,2147,500,32,23.29,21.38,1.91,8.9,1.49,False
+country,Sweden,False,1966,435,23,22.13,21.38,0.75,3.5,1.17,False
+country,Switzerland,False,1918,404,19,21.06,21.39,-0.33,-1.5,0.99,False
+country,Malaysia,False,1872,376,31,20.09,21.39,-1.3,-6.1,1.66,False
+country,Philippines,False,1745,384,24,22.01,21.38,0.63,2.9,1.38,False
+country,Colombia,False,1701,355,31,20.87,21.39,-0.52,-2.4,1.82,False
+country,Israel,False,1683,310,18,18.42,21.4,-2.98,-13.9,1.07,False
+country,Peru,False,1676,372,24,22.2,21.38,0.82,3.8,1.43,False
+country,Thailand,False,1586,328,27,20.68,21.39,-0.71,-3.3,1.7,False
+country,Pakistan,False,1578,314,20,19.9,21.39,-1.49,-7.0,1.27,False
+country,Portugal,False,1555,297,19,19.1,21.4,-2.3,-10.7,1.22,False
+country,Vietnam,False,1537,352,22,22.9,21.38,1.52,7.1,1.43,False
+country,Belgium,False,1499,318,16,21.21,21.39,-0.18,-0.8,1.07,False
+country,Greece,False,1337,295,21,22.06,21.38,0.68,3.2,1.57,False
+country,Ukraine,False,1323,259,11,19.58,21.39,-1.81,-8.5,0.83,False
+country,United Arab Emirates,False,1145,225,12,19.65,21.39,-1.74,-8.1,1.05,False
+country,Denmark,False,1002,234,14,23.35,21.38,1.97,9.2,1.4,False
+country,Austria,False,964,237,21,24.59,21.38,3.21,15.0,2.18,False
+country,Czechia,False,944,188,15,19.92,21.39,-1.47,-6.9,1.59,False
+country,Romania,False,917,196,6,21.37,21.39,-0.02,-0.1,0.65,False
+country,Argentina,False,899,193,10,21.47,21.39,0.08,0.4,1.11,False
+country,Saudi Arabia,False,771,158,9,20.49,21.39,-0.9,-4.2,1.17,False
+country,Egypt,False,750,155,9,20.67,21.39,-0.72,-3.4,1.2,False
+country,Bangladesh,False,729,152,8,20.85,21.39,-0.54,-2.5,1.1,False
+country,Chile,False,654,136,8,20.8,21.39,-0.59,-2.8,1.22,False
+country,Sri Lanka,False,618,139,9,22.49,21.38,1.11,5.2,1.46,False
+country,South Africa,False,616,123,4,19.97,21.39,-1.42,-6.6,0.65,False
+country,Finland,False,582,132,10,22.68,21.38,1.3,6.1,1.72,False
+country,Norway,False,558,113,2,20.25,21.39,-1.14,-5.3,0.36,False
+country,Hungary,False,535,121,4,22.62,21.38,1.24,5.8,0.75,False
+country,Morocco,False,526,101,5,19.2,21.39,-2.19,-10.2,0.95,False
+country,Nigeria,False,512,104,7,20.31,21.39,-1.08,-5.0,1.37,False
+country,New Zealand,False,458,110,5,24.02,21.38,2.64,12.3,1.09,False
+country,Slovakia,False,454,83,6,18.28,21.39,-3.11,-14.5,1.32,False
+country,Croatia,False,448,90,2,20.09,21.39,-1.3,-6.1,0.45,False
+country,Bulgaria,False,399,92,5,23.06,21.38,1.68,7.9,1.25,True
+country,Lithuania,False,345,68,2,19.71,21.39,-1.68,-7.9,0.58,True
+country,Ecuador,False,308,70,5,22.73,21.39,1.34,6.3,1.62,True
+country,Serbia,False,287,64,4,22.3,21.39,0.91,4.3,1.39,True
+country,Slovenia,False,283,61,9,21.55,21.39,0.16,0.7,3.18,True
+country,Puerto Rico,False,252,42,4,16.67,21.39,-4.72,-22.1,1.59,True
+country,Iraq,False,241,66,5,27.39,21.38,6.01,28.1,2.07,True
+country,Kenya,False,224,49,3,21.88,21.39,0.49,2.3,1.34,True
+country,Algeria,False,220,60,4,27.27,21.38,5.89,27.5,1.82,True
+country,Dominican Republic,False,215,54,5,25.12,21.38,3.74,17.5,2.33,True
+country,Kuwait,False,208,45,4,21.63,21.39,0.24,1.1,1.92,True
+country,Jordan,False,206,35,2,16.99,21.39,-4.4,-20.6,0.97,True
+country,Kazakhstan,False,205,41,2,20.0,21.39,-1.39,-6.5,0.98,True
+country,Tunisia,False,183,44,4,24.04,21.39,2.65,12.4,2.19,True
+country,Uruguay,False,175,45,6,25.71,21.38,4.33,20.3,3.43,True
+country,Costa Rica,False,167,35,4,20.96,21.39,-0.43,-2.0,2.4,True
+country,North Macedonia,False,162,28,3,17.28,21.39,-4.11,-19.2,1.85,True
+country,Georgia,False,158,29,5,18.35,21.39,-3.04,-14.2,3.16,True
+country,Belarus,False,155,33,1,21.29,21.39,-0.1,-0.5,0.65,True
+country,Latvia,False,153,25,2,16.34,21.39,-5.05,-23.6,1.31,True
+country,Nepal,False,150,27,0,18.0,21.39,-3.39,-15.8,0.0,True
+country,Qatar,False,147,35,1,23.81,21.39,2.42,11.3,0.68,True
+country,Palestine,False,147,34,2,23.13,21.39,1.74,8.1,1.36,True
+country,Cambodia,False,147,47,1,31.97,21.38,10.59,49.5,0.68,True
+country,El Salvador,False,146,33,3,22.6,21.39,1.21,5.7,2.05,True
+country,Azerbaijan,False,144,31,0,21.53,21.39,0.14,0.7,0.0,True
+country,Venezuela,False,144,22,1,15.28,21.39,-6.11,-28.6,0.69,True
+country,Guatemala,False,139,46,4,33.09,21.38,11.71,54.8,2.88,True
+country,Lebanon,False,139,19,2,13.67,21.39,-7.72,-36.1,1.44,True
+country,Myanmar (Burma),False,130,24,0,18.46,21.39,-2.93,-13.7,0.0,True
+country,Cyprus,False,123,23,2,18.7,21.39,-2.69,-12.6,1.63,True
+country,Estonia,False,119,23,0,19.33,21.39,-2.06,-9.6,0.0,True
+country,Jamaica,False,111,23,0,20.72,21.39,-0.67,-3.1,0.0,True
+country,Iceland,False,104,28,1,26.92,21.39,5.53,25.9,0.96,True
+country,Mongolia,False,100,23,2,23.0,21.39,1.61,7.5,2.0,True
+country,Albania,False,99,19,1,19.19,21.39,-2.2,-10.3,1.01,True
+country,Panama,False,97,26,1,26.8,21.39,5.41,25.3,1.03,True
+country,Bolivia,False,91,15,2,16.48,21.39,-4.91,-23.0,2.2,True
+country,Macao,False,88,14,2,15.91,21.39,-5.48,-25.6,2.27,True
+country,Armenia,False,88,27,1,30.68,21.38,9.3,43.5,1.14,True
+country,Oman,False,83,10,0,12.05,21.39,-9.34,-43.7,0.0,True
+country,Bahamas,False,81,16,1,19.75,21.39,-1.64,-7.7,1.23,True
+country,Bosnia & Herzegovina,False,81,12,1,14.81,21.39,-6.58,-30.8,1.23,True
+country,Luxembourg,False,75,21,1,28.0,21.39,6.61,30.9,1.33,True
+country,Ghana,False,74,17,0,22.97,21.39,1.58,7.4,0.0,True
+country,Bahrain,False,73,20,1,27.4,21.39,6.01,28.1,1.37,True
+country,Paraguay,False,72,11,1,15.28,21.39,-6.11,-28.6,1.39,True
+country,Kosovo,False,71,16,1,22.54,21.39,1.15,5.4,1.41,True
+country,Trinidad & Tobago,False,71,10,0,14.08,21.39,-7.31,-34.2,0.0,True
+country,Malta,False,70,18,4,25.71,21.39,4.32,20.2,5.71,True
+country,Honduras,False,69,16,1,23.19,21.39,1.8,8.4,1.45,True
+device_category,desktop,False,208942,44819,2749,21.45,21.3,0.15,0.7,1.32,False
+device_category,mobile,False,143185,30501,1995,21.3,21.44,-0.14,-0.7,1.39,False
+device_category,tablet,False,8002,1700,104,21.24,21.39,-0.15,-0.7,1.3,False
+first_touch_medium,organic,False,122841,25740,1347,20.95,21.61,-0.66,-3.1,1.1,False
+first_touch_medium,(none),False,83459,17678,1079,21.18,21.45,-0.27,-1.3,1.29,False
+first_touch_medium,referral,False,63524,14090,1056,22.18,21.22,0.96,4.5,1.66,False
+first_touch_medium,<Other>,True,52058,10589,506,20.34,21.56,-1.22,-5.7,0.97,False
+first_touch_medium,(data deleted),True,22629,5755,707,25.43,21.12,4.31,20.4,3.12,False
+first_touch_medium,cpc,False,15618,3168,153,20.28,21.44,-1.16,-5.4,0.98,False
+visitor_type,new,False,261238,52171,1780,19.97,25.13,-5.16,-20.5,0.68,False
+visitor_type,returning,False,98891,24849,3068,25.13,19.97,5.16,25.8,3.1,False
