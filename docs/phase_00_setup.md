@@ -2,8 +2,6 @@
 
 This document records what was done and decided during Phase 0. The scoping decisions themselves (business question, hypotheses, metrics, decision rules, scope, risks and assumptions) are kept in [PROJECT_INFO.md](../PROJECT_INFO.md) so they exist in one place only.
 
-<!-- Record what happened here and link to PROJECT_INFO.md for the decisions. Do not copy charter content into this file. -->
-
 ---
 
 # Phase Status

@@ -60,6 +60,9 @@ Thumbs.db
 *.sqlite
 *.db
 
+# Tableau lock and backup files created while a workbook is open
+tableau/.~*
+
 # --------------------------------------------------
 # Data
 # --------------------------------------------------
