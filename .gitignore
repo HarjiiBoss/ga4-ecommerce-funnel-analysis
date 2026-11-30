@@ -70,7 +70,6 @@ data/raw/*
 data/processed/*
 
 !data/raw/.gitkeep
-!data/processed/.gitkeep
 
 # Private study notes never go into a project repository (Playbook Part V → Public and Private Content)
 learning_notes*.md
