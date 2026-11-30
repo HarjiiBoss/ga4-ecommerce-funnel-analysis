@@ -1,7 +1,5 @@
 # GA4 E-Commerce Funnel & Retention Analysis
 
-<!-- Project charter. This is the one place where the Phase 0 scoping decisions are recorded: business question, hypotheses, metrics, decision rules, scope, risks and assumptions. Other documents link here instead of repeating them. -->
-
 ---
 
 # Project Overview

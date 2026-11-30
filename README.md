@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-> **Status:** Phase 5 in progress (reporting). The findings below are final; the dashboard is being built.
+> **Status:** Complete. Project page: [harjiiboss.github.io/ga4-ecommerce-funnel-analysis](https://harjiiboss.github.io/ga4-ecommerce-funnel-analysis/)
 
 ---
 
@@ -74,7 +74,7 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 - [x] Phase 2 — Business Analysis
 - [x] Phase 3 — Analytical Method Selection
 - [x] Phase 4 — Advanced Analytics & Modelling
-- [ ] Phase 5 — Reporting, Communication & Publication
+- [x] Phase 5 — Reporting, Communication & Publication
 
 ---
 
@@ -100,7 +100,6 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 8. Run `notebooks/04_segment_tests.ipynb`: it runs query 4.1 in `sql/04_segment_tests.sql`, tests the 8 segment comparisons and both sensitivity checks, and saves the results to `outputs/`.
 9. Run `notebooks/05_report_charts.ipynb`: it reads `outputs/q2_2_funnel.csv` and `outputs/q4_segment_tests.csv` and saves the two README charts to `outputs/`. It runs no query.
 
-Steps for later phases are added as each phase is completed.
 
 ---
 
@@ -138,6 +137,10 @@ ga4-ecommerce-funnel-analysis/
 | [docs/phase_02_business_analysis.md](docs/phase_02_business_analysis.md) | Phase 2 record: KPIs, funnels, segments, trend, retention, revenue and findings |
 | [docs/phase_03_method_selection.md](docs/phase_03_method_selection.md) | Phase 3 record: method, comparison family, sensitivity checks and validation plan |
 | [docs/phase_04_advanced_analysis.md](docs/phase_04_advanced_analysis.md) | Phase 4 record: segment tests, validation, sensitivity checks, findings and recommendations |
+| [docs/phase_05_reporting.md](docs/phase_05_reporting.md) | Phase 5 record: deliverables, dashboard, publication checks and lessons |
+| [docs/tableau_blueprint.md](docs/tableau_blueprint.md) | Dashboard plan: question, KPIs, worksheets, layout and house style |
+| [docs/presentation_notes.md](docs/presentation_notes.md) | Briefing for presenting the findings to the product team |
+| [docs/index.html](https://harjiiboss.github.io/ga4-ecommerce-funnel-analysis/) | Project page (GitHub Pages) |
 | [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |

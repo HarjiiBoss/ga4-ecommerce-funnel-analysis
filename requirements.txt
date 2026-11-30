@@ -1,18 +1,21 @@
-# Pin exact versions before publishing (Playbook Part V, Reproducibility Standard):
-#   pip freeze, then keep only the packages this project imports, as name==version
-pandas
-numpy
-matplotlib
-seaborn
-scipy
-statsmodels
-scikit-learn
-jupyterlab
-python-dotenv
-sqlalchemy
-openpyxl
-pre-commit
-nbclient
-google-cloud-bigquery
-db-dtypes
-google-cloud-bigquery-storage
+# Exact versions used to run this project (Playbook Part V, Reproducibility Standard).
+# Python 3.13; install with: pip install -r requirements.txt
+
+# Analysis
+pandas==3.1.0
+numpy==2.5.4
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+
+# BigQuery access
+google-cloud-bigquery==3.47.0
+google-cloud-bigquery-storage==2.43.0
+db-dtypes==1.9.0
+python-dotenv==1.2.4
+
+# Notebooks and checks
+jupyterlab==4.6.5
+nbclient==0.11.0
+openpyxl==3.1.5
+pre-commit==4.7.0

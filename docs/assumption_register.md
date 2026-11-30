@@ -2,8 +2,6 @@
 
 This register tracks every significant assumption in the project, from when it is made until it is validated, revised or retired. The Phase 0 snapshot is in [PROJECT_INFO.md](../PROJECT_INFO.md) → Initial Assumptions; this register is the version kept up to date. A status changes only after the check has actually been carried out.
 
-<!-- Keep assumptions separate from observations. Each status entry gives the date and the evidence, for example the query or notebook cell that checked it. -->
-
 | ID | Assumption | Category | Reason | Phase | Potential Impact | Validation Status | Owner |
 |----|------------|----------|--------|-------|------------------|-------------------|-------|
 | A-001 | Country splits the sample into many small segments and placeholder values, so it is reported as exploratory and kept out of the corrected comparisons | Data | Judgement made in Phase 0, before any data was examined; the obfuscation note in the dataset documentation mentions `<Other>` placeholders | 0 | If country segments turn out large and clean, a real country gap would be reported only descriptively | Partially Validated (2026-11-28: `country` has 109 values and no NULL, empty or `<Other>` values, `outputs/profile_field_fill.csv`; segment sizes checked in Phase 2) | Taofeek Salami |
@@ -18,11 +16,9 @@ This register tracks every significant assumption in the project, from when it i
 
 # High-Risk Assumptions
 
-<!-- Assumptions that would change the conclusion or recommendation if wrong. -->
-
 | ID | Reason for High Risk | Mitigation Plan |
 |----|----------------------|-----------------|
-| | | |
+| A-002 | The recommendation rests on a gap in observational data; if the gap reflects who new visitors are rather than the step itself, a change at `view_item` may not move it | The recommendation is a test, not a change: an A/B test at `view_item` for new-visitor sessions measures the effect directly, and every deliverable states that the gap shows where to test, not what a change would gain |
 
 ---
 

@@ -1,7 +1,5 @@
 # Tableau Dashboard Blueprint
 
-<!-- Plan the dashboard before building it. Every visual should support a business decision. -->
-
 ---
 
 # Dashboard Overview
@@ -70,12 +68,11 @@ Fixed size, 1366 × 768 px: the house style's 1600 × 900 scrolled on a 13-inch 
 | (navy card)       | (navy card)       | (navy card)       | (navy card)        |
 +-------------------+-------------------+------------------------+---------------+
 | Funnel (flow)                         | Segment Gaps (deviation)   [Dimension] |
-|                                       |                                        |
 +---------------------------------------+-------------------+--------------------+
 | Sensitivity (table)                   | Insight panel     | Recommendation     |
 |                                       | (navy)            | panel (navy)       |
 +---------------------------------------+-------------------+--------------------+
-|                    Footnote: source, obfuscated sample, link to the repository |
+|                 Footer: source, obfuscated-sample note, project and author |
 +--------------------------------------------------------------------------------+
 ```
 
@@ -155,15 +152,15 @@ Because gold and light grey are close in lightness, the comparison that meets th
 
 # Validation Checklist
 
-- [ ] KPIs verified against source data
-- [ ] Calculated fields validated
-- [ ] Filters tested
-- [ ] Parameters tested
-- [ ] Tooltips reviewed
-- [ ] Titles and annotations completed
-- [ ] Dashboard answers the intended business question
-- [ ] Performance acceptable
-- [ ] Ready for publication
+- [x] KPIs verified against source data
+- [x] Calculated fields validated
+- [x] Filters tested
+- [x] Parameters tested (none used; Run is a single-value filter)
+- [x] Tooltips reviewed
+- [x] Titles and annotations completed
+- [x] Dashboard answers the intended business question
+- [x] Performance acceptable
+- [x] Ready for publication
 
 ---
 
