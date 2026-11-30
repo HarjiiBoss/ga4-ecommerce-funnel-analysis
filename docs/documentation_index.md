@@ -120,7 +120,7 @@ Phase 5
 - [x] Dashboard documented
 - [x] Presentation prepared
 - [x] Final report completed (the executive summary and README; no separate technical report)
-- [ ] Repository reviewed for publication
+- [x] Repository reviewed for publication
 
 ---
 
@@ -128,12 +128,12 @@ Phase 5
 
 Before publishing the project, confirm that:
 
-- [ ] All documentation is complete.
-- [ ] Document statuses are up to date.
-- [ ] Dates have been updated where applicable.
-- [ ] Broken links have been removed.
-- [ ] Documentation matches the final analysis.
-- [ ] Repository is ready for public release.
+- [x] All documentation is complete.
+- [x] Document statuses are up to date.
+- [x] Dates have been updated where applicable.
+- [x] Broken links have been removed.
+- [x] Documentation matches the final analysis.
+- [x] Repository is ready for public release.
 
 ---
 

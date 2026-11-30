@@ -154,8 +154,8 @@ All kept charts and worksheets are registered in `docs/charts.md` and pass `tool
 - [x] `tools/check_figures.py` passes on README, project page and executive summary
 - [x] Each metric's name matches its definition
 - [x] Every external figure has a linked source
-- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
-- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes in the repository
+- [x] `docs/published_surfaces.md` filled in, each surface checked and dated
+- [x] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes in the repository
 - [x] Executive summary written first; README, dashboard text and presentation built from it
 - [x] README finalized
 - [x] Documentation complete
@@ -183,7 +183,7 @@ All kept charts and worksheets are registered in `docs/charts.md` and pass `tool
 # Project Status
 
 - [x] Completed
-- [ ] Published
+- [x] Published
 - [ ] Archived
 - [ ] Ongoing
 - [ ] Future Enhancement Planned
@@ -231,5 +231,6 @@ The project is complete only when:
 # Notes
 
 - Charts follow v3.6.8 Chart Selection and the register in `docs/charts.md`; the project's recorded playbook version stays v3.6.4.
+- Project page: https://taofeeksalami.com/ga4-ecommerce-funnel-analysis/ (GitHub Pages, published 2026-11-30); repository made public the same day.
 - Dashboard: [GA4 Funnel: Where to Test First](https://public.tableau.com/app/profile/taofeek.salami/viz/GA4FunnelWheretoTestFirst/DB01-WheretoTestFirst), published 2026-11-30.
 - Playbook gaps found in this phase are logged in `analytics-playbook` issue #2 under `[P10]`.

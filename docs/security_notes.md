@@ -34,7 +34,7 @@
 # Repository Security
 
 - [x] `.gitignore` verified
-- [x] Raw data excluded where appropriate: the data stays in BigQuery, and `data/raw/` and `data/processed/` are ignored apart from the provenance files
+- [x] Raw data excluded where appropriate: the data stays in BigQuery, and `data/` is ignored apart from the provenance files in `data/raw/`
 - [ ] Processed data reviewed before commit: no processed data yet (Phase 1)
 - [x] Large files handled appropriately: pre-commit blocks files over 5 MB
 - [x] License requirements reviewed

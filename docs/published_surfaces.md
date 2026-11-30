@@ -3,7 +3,7 @@
 | Surface | Link | Last checked |
 |---------|------|--------------|
 | Tableau Public dashboard | https://public.tableau.com/app/profile/taofeek.salami/viz/GA4FunnelWheretoTestFirst/DB01-WheretoTestFirst | 2026-11-30 |
-| Project page | | |
+| Project page | https://taofeeksalami.com/ga4-ecommerce-funnel-analysis/ | 2026-11-30 |
 | Portfolio site card | | |
 | GitHub profile README | | |
 | Resume | — | |

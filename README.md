@@ -4,7 +4,7 @@ Where the Google Merchandise Store's checkout funnel loses the most sessions in 
 
 Built with the Data Analysis Playbook v3.6.4.
 
-> **Status:** Complete. Project page: [harjiiboss.github.io/ga4-ecommerce-funnel-analysis](https://harjiiboss.github.io/ga4-ecommerce-funnel-analysis/)
+> **Status:** Complete. Project page: [taofeeksalami.com/ga4-ecommerce-funnel-analysis](https://taofeeksalami.com/ga4-ecommerce-funnel-analysis/)
 
 ---
 
@@ -109,12 +109,10 @@ The data stays in BigQuery and is not stored in this repository. Every figure de
 ga4-ecommerce-funnel-analysis/
 ├── assets/            # Images used in documentation
 ├── data/
-│   ├── raw/           # Provenance notes for the BigQuery source (the data stays in BigQuery)
-│   └── processed/     # Local extracts (not committed)
+│   └── raw/           # Provenance notes for the BigQuery source (the data stays in BigQuery)
 ├── docs/              # Phase documents, registers and notes
 ├── notebooks/         # Jupyter notebooks, run in numbered order
 ├── outputs/           # Finished charts (chart_*.png) and result tables
-├── reports/           # Written reports
 ├── sql/               # SQL scripts, run in numbered order
 ├── tableau/           # Dashboard files
 ├── tools/             # Playbook check tools
@@ -140,7 +138,7 @@ ga4-ecommerce-funnel-analysis/
 | [docs/phase_05_reporting.md](docs/phase_05_reporting.md) | Phase 5 record: deliverables, dashboard, publication checks and lessons |
 | [docs/tableau_blueprint.md](docs/tableau_blueprint.md) | Dashboard plan: question, KPIs, worksheets, layout and house style |
 | [docs/presentation_notes.md](docs/presentation_notes.md) | Briefing for presenting the findings to the product team |
-| [docs/index.html](https://harjiiboss.github.io/ga4-ecommerce-funnel-analysis/) | Project page (GitHub Pages) |
+| [docs/index.html](https://taofeeksalami.com/ga4-ecommerce-funnel-analysis/) | Project page (GitHub Pages) |
 | [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
 | [docs/cleaning_log.md](docs/cleaning_log.md) | Every change between the raw and clean data |
