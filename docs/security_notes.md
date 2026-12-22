@@ -35,7 +35,7 @@
 
 - [x] `.gitignore` verified
 - [x] Raw data excluded where appropriate: the data stays in BigQuery, and `data/` is ignored apart from the provenance files in `data/raw/`
-- [ ] Processed data reviewed before commit: no processed data yet (Phase 1)
+- [x] Processed data reviewed before commit: `data/processed/` holds no committed data; only aggregated results are saved, in `outputs/`
 - [x] Large files handled appropriately: pre-commit blocks files over 5 MB
 - [x] License requirements reviewed
 
@@ -61,10 +61,8 @@
 
 # Final Security Checklist
 
-- [ ] Repository safe for publication
-- [ ] No sensitive files tracked by Git
-- [ ] Documentation reviewed
-- [ ] Dataset permissions confirmed
-- [ ] Project ready for public release
-
-These are completed in Phase 5, before the repository is made public.
+- [x] Repository safe for publication: full-history scan for keys, tokens and passwords found none (22 December 2026)
+- [x] No sensitive files tracked by Git: no `.env`, key or data file in any commit
+- [x] Documentation reviewed
+- [x] Dataset permissions confirmed: public dataset, used for analysis with the source named
+- [x] Project ready for public release

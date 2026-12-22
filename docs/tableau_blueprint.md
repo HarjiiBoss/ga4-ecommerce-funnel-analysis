@@ -82,8 +82,8 @@ Fixed size, 1366 × 768 px: the house style's 1600 × 900 scrolled on a 13-inch 
 
 - Filters: Run (single value, no "All") on Segment Gaps; Dimension (multiple values) on Segment Gaps and Sensitivity.
 - Highlight action `Highlight Comparison`: hovering a comparison in Segment Gaps highlights its row in Sensitivity.
-- Tooltips: Funnel shows sessions, step conversion and sessions lost; Segment Gaps shows sessions, view rate, rest view rate, gap, 95% interval, relative gap, BH-adjusted p-value and the rules decision; KPI cards state what the value measures.
-- Tooltip settings on every sheet: Show tooltips on, Responsive; Include command buttons off; Allow selection by category off. Command buttons would let a viewer Keep Only or Exclude marks and change what the dashboard shows against its own titles.
+- Tooltips: Funnel shows sessions, step conversion and sessions lost; Segment Gaps shows sessions, view rate, rest view rate, gap, 95% interval, relative gap, BH-adjusted p-value and the rules decision. The KPI cards have no tooltip.
+- Tooltip settings: off on the four KPI sheets (01 to 04). On every other sheet: Show tooltips on, Responsive; Include command buttons off; Allow selection by category off. Command buttons would let a viewer Keep Only or Exclude marks and change what the dashboard shows against its own titles.
 - Tooltip typography: first line Tableau Bold 9 pt `#1F3864`; the rest Tableau Light 9 pt `#262626`; default white background.
 - No drill-down or navigation buttons: one dashboard.
 

@@ -179,7 +179,7 @@ Confirm supporting documentation has been maintained throughout this phase.
 
 ## Bivariate Analysis
 
-- Sessions per day follow a weekly cycle: about 4,600 on an average Tuesday or Wednesday and about 3,000 on an average Saturday or Sunday. The busiest day is 8 December 2020 (7,588 sessions) (`outputs/eda_daily.csv`).
+- Sessions per day follow a weekly cycle: about 4,700 on an average Tuesday or Wednesday and about 3,000 on an average Saturday or Sunday. The busiest day is 8 December 2020 (7,588 sessions) (`outputs/eda_daily.csv`).
 - Orders per day rise through November, are highest from 8 to 16 December (160 on 11 December), and run between 13 and 67 a day from 20 December to 15 January. Within the Black Friday and Cyber Monday weeks the highest is 139 (30 November).
 
 ---
@@ -193,7 +193,7 @@ Not carried out in Phase 1: segment comparisons at the funnel steps are Phase 2 
 # Initial Observations
 
 - The highest order days (8 to 16 December) fall after the Black Friday and Cyber Monday weeks set for the seasonal sensitivity check, not inside them.
-- Orders per day vary more across the window than sessions per day: from mid-December to mid-January, sessions stay around 2,300 to 6,000 a day while orders drop to between 13 and 67.
+- Orders per day vary more across the window than sessions per day: from 19 December to 17 January, sessions stay around 2,300 to 6,000 a day while orders drop to between 13 and 67.
 - Tablet sessions are 2.22% of all sessions.
 - Daily session counts add up to 360,974, more than the 360,129 sessions, because a session that runs past midnight is counted on both days.
 
