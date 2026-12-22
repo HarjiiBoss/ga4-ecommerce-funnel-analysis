@@ -6,8 +6,8 @@
 
 | Document | Purpose | Status | Last Updated |
 |----------|---------|--------|--------------|
-| PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-11-30 |
-| README.md | Project overview and public documentation | ☑ Complete | 2026-11-30 |
+| PROJECT_INFO.md | Project planning and scoping | ☑ Complete | 2026-12-22 |
+| README.md | Project overview and public documentation | ☑ Complete | 2026-12-22 |
 | docs/index.html | Project page (GitHub Pages) | ☑ Complete | 2026-11-30 |
 | data_dictionary.md | Variable definitions and metadata | ☑ Complete | 2026-11-29 |
 | project_glossary.md | Business and technical terminology | ☑ Complete | 2026-11-28 |
@@ -22,7 +22,7 @@
 | phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-11-29 |
 | phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-11-29 |
 | phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-11-30 |
-| executive_summary.md | Executive summary | ☑ Complete | 2026-11-30 |
+| executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
 | presentation_notes.md | Presentation planning | ☑ Complete | 2026-11-30 |
 | published_surfaces.md | Every place the findings appear outside the repository | ☑ Complete | 2026-11-30 |
 ---

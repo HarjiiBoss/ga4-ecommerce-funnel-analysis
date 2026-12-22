@@ -68,6 +68,8 @@ The analysis shows where to test, not how much a change would raise conversion: 
 - The sample is obfuscated, so figures describe the sample, not the store.
 - A gap between visitor groups can reflect who the visitors are rather than the page they see.
 - One person on several browsers or devices counts as several users.
+- New-visitor sessions also purchase less often than returning ones (0.68% against 3.10%), a wider relative gap than at `view_item`. Segments were not tested at later steps, so `view_item` may not be where new visitors fall furthest behind.
+- Ranking steps by sessions lost favours the first step: `view_item` ranks first whenever fewer than half of sessions view an item. By drop-off rate, `add_to_cart` is slightly higher (80.31% against 78.61%).
 
 ---
 

@@ -25,6 +25,11 @@ At which step of the session-based checkout funnel does the sample lose the most
 - **Device shows no gap, and traffic medium gaps are small:** 3.0% to 5.4% relative, under the 10% threshold.
 - **Two recording issues need checking** before later funnel steps or late-January revenue are used for decisions: 1,852 sessions with a purchase have no cart event in order, and 240 of the final week's 343 orders carry $0 revenue.
 
+**Two limits on the choice of step and group:**
+
+- **New-visitor sessions also purchase less often:** 0.68% against 3.10% of returning sessions, a wider relative gap than at `view_item`. Segments were not tested at later steps, so `view_item` may not be where new visitors fall furthest behind.
+- **Ranking by sessions lost favours the first step:** `view_item` ranks first whenever fewer than half of sessions view an item. By drop-off rate, `add_to_cart` is slightly higher (80.31% against 78.61%).
+
 ![78.61% of sessions end without viewing an item](outputs/chart_01_funnel.png)
 
 ![Only the new-visitor gap at view_item meets the Analysis Rules](outputs/chart_02_segment_gaps.png)
