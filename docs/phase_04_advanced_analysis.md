@@ -241,5 +241,3 @@ Proceed only when:
 # Notes
 
 Charts follow v3.6.8 Chart Selection and the register in `docs/charts.md`. The interval chart in notebook 04 (deviation: each gap against zero) is not saved; whether it is kept, with a finding title and a register row, is decided in Phase 5.
-
-Background: analyst-knowledge-base `02-statistics-and-maths/03-statistical-inference.md` → Difference in proportions when observations repeat.

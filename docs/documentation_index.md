@@ -11,19 +11,19 @@
 | docs/index.html | Project page (GitHub Pages) | ☑ Complete | 2026-11-30 |
 | data_dictionary.md | Variable definitions and metadata | ☑ Complete | 2026-11-29 |
 | project_glossary.md | Business and technical terminology | ☑ Complete | 2026-11-28 |
-| assumption_register.md | Analytical assumptions | ☑ Complete | 2026-11-30 |
+| assumption_register.md | Analytical assumptions | ☑ Complete | 2026-12-22 |
 | cleaning_log.md | Data cleaning decisions | ☑ Complete | 2026-11-29 |
-| security_notes.md | Security and data handling | ☑ Complete | 2026-11-28 |
+| security_notes.md | Security and data handling | ☑ Complete | 2026-12-22 |
 | charts.md | Register of kept charts and dashboard worksheets | ☑ Complete | 2026-11-30 |
-| tableau_blueprint.md | Dashboard planning | ☑ Complete | 2026-11-30 |
+| tableau_blueprint.md | Dashboard planning | ☑ Complete | 2026-12-22 |
 | phase_00_setup.md | Phase 0 documentation | ☑ Complete | 2026-11-30 |
-| phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-11-30 |
+| phase_01_data_preparation.md | Phase 1 documentation | ☑ Complete | 2026-12-22 |
 | phase_02_business_analysis.md | Phase 2 documentation | ☑ Complete | 2026-11-29 |
-| phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-11-29 |
-| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-11-29 |
-| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-11-30 |
+| phase_03_method_selection.md | Phase 3 documentation | ☑ Complete | 2026-12-22 |
+| phase_04_advanced_analysis.md | Phase 4 documentation | ☑ Complete | 2026-12-22 |
+| phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
 | executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
-| presentation_notes.md | Presentation planning | ☑ Complete | 2026-11-30 |
+| presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
 | published_surfaces.md | Every place the findings appear outside the repository | ☑ Complete | 2026-11-30 |
 ---
 

@@ -184,9 +184,6 @@ All kept charts and worksheets are registered in `docs/charts.md` and pass `tool
 
 - [x] Completed
 - [x] Published
-- [ ] Archived
-- [ ] Ongoing
-- [ ] Future Enhancement Planned
 
 ---
 

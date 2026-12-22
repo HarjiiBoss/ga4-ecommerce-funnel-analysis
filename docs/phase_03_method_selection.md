@@ -207,4 +207,4 @@ Proceed only when:
 
 Charts follow v3.6.8 Chart Selection and the register in `docs/charts.md`. No charts were made in this phase.
 
-Background: analyst-knowledge-base `02-statistics-and-maths/03-statistical-inference.md` (difference in proportions, Benjamini-Hochberg) and `05-product-analytics/07-advanced-experimentation.md` §6 (unit of analysis: a per-session standard error is too small when sessions sit within users).
+Unit of analysis: a per-session standard error is too small when sessions sit within users.

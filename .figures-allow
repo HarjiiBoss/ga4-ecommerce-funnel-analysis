@@ -1,0 +1,19 @@
+# Figures in the text that tools/check_figures.py cannot find in the outputs, each checked by hand.
+# One per line: the figure as written, then '#' and how it was derived.
+
+# Phase 0
+9.8   # widest 95% interval at 100 sessions, in percentage points: 1.96 x sqrt(0.25 / 100)
+1,000   # an example sample size in the same comparison, not a result
+
+# Phase 1
+3,580   # sessions with more than 125 events, summed from outputs/eda_events_per_session.csv
+18.6%   # orders whose revenue differs from their items': 769 / 4,125, outputs/quality_revenue_vs_items.csv
+4,700   # average sessions on a Tuesday (4,681) or Wednesday (4,633), outputs/eda_daily.csv
+3,000   # average sessions on a Saturday (3,108) or Sunday (2,900), outputs/eda_daily.csv
+2,300   # fewest sessions a day from 19 December to 17 January: 2,311, outputs/eda_daily.csv
+6,000   # most sessions a day in the same period: 6,002, outputs/eda_daily.csv
+360,974   # sum of daily sessions, outputs/eda_daily.csv
+
+# Phase 2
+41.5%   # sessions with a purchase that miss a step: 1 - 2,837 / 4,848, outputs/q2_3c_purchases_by_first_missing_step.csv
+$340,601   # total item revenue, summed from outputs/q2_7a_revenue_by_category.csv
