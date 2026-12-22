@@ -11,10 +11,10 @@
 | Industry | Ecommerce |
 | Analytics Domain | Product Analytics |
 | Project Type | Portfolio Project |
-| Status | Phase 0 — Scoping |
+| Status | Complete |
 | Author | Taofeek Salami |
 | Date Created | 2026-10-30 |
-| Last Updated | 2026-10-30 |
+| Last Updated | 2026-12-22 |
 
 ---
 
@@ -136,16 +136,16 @@ Set before any outcome data was examined.
 
 # Expected Deliverables
 
-- [ ] README
-- [ ] Executive Summary
-- [ ] SQL Scripts
-- [ ] Python Notebooks
-- [ ] Dashboard
-- [ ] Presentation
-- [ ] Data Dictionary
-- [ ] Cleaning Log
-- [ ] Assumption Register
-- [ ] Project Glossary
+- [x] README
+- [x] Executive Summary
+- [x] SQL Scripts
+- [x] Python Notebooks
+- [x] Dashboard
+- [x] Presentation
+- [x] Data Dictionary
+- [x] Cleaning Log
+- [x] Assumption Register
+- [x] Project Glossary
 
 ---
 
@@ -301,12 +301,12 @@ This table is the Phase 0 snapshot. Validation results are tracked in [docs/assu
 
 # Planned Workflow
 
-- [ ] Phase 0 — Scoping & Project Setup
-- [ ] Phase 1 — Data Loading, Cleaning & Exploration
-- [ ] Phase 2 — Business Analysis
-- [ ] Phase 3 — Analytical Method Selection
-- [ ] Phase 4 — Advanced Analytics & Modelling
-- [ ] Phase 5 — Reporting, Communication & Publication
+- [x] Phase 0 — Scoping & Project Setup
+- [x] Phase 1 — Data Loading, Cleaning & Exploration
+- [x] Phase 2 — Business Analysis
+- [x] Phase 3 — Analytical Method Selection
+- [x] Phase 4 — Advanced Analytics & Modelling
+- [x] Phase 5 — Reporting, Communication & Publication
 
 ---
 
