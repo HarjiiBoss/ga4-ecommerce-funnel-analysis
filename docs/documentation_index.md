@@ -24,6 +24,7 @@
 | phase_05_reporting.md | Phase 5 documentation | ☑ Complete | 2026-12-22 |
 | executive_summary.md | Executive summary | ☑ Complete | 2026-12-22 |
 | presentation_notes.md | Presentation planning | ☑ Complete | 2026-12-22 |
+| ga4_funnel_slides.pdf | Slides for the product team | ☑ Complete | 2026-12-23 |
 | published_surfaces.md | Every place the findings appear outside the repository | ☑ Complete | 2026-11-30 |
 ---
 
@@ -65,6 +66,7 @@ Phase 5
     ├── executive_summary.md
     ├── tableau_blueprint.md
     ├── presentation_notes.md
+    ├── ga4_funnel_slides.pdf
     ├── index.html
     └── phase_05_reporting.md
 ```
