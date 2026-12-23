@@ -38,6 +38,8 @@ At which step of the session-based checkout funnel does the sample lose the most
 
 Full summary, with risks and next steps: [docs/executive_summary.md](docs/executive_summary.md)
 
+The case for a product team in ten slides, plus backup: [docs/ga4_funnel_slides.pdf](docs/ga4_funnel_slides.pdf)
+
 ---
 
 # Dashboard
@@ -143,6 +145,7 @@ ga4-ecommerce-funnel-analysis/
 | [docs/phase_05_reporting.md](docs/phase_05_reporting.md) | Phase 5 record: deliverables, dashboard, publication checks and lessons |
 | [docs/tableau_blueprint.md](docs/tableau_blueprint.md) | Dashboard plan: question, KPIs, worksheets, layout and house style |
 | [docs/presentation_notes.md](docs/presentation_notes.md) | Briefing for presenting the findings to the product team |
+| [docs/ga4_funnel_slides.pdf](docs/ga4_funnel_slides.pdf) | The slides for a product team: where to run the first test, for whom, and what to check first |
 | [docs/index.html](https://taofeeksalami.com/ga4-ecommerce-funnel-analysis/) | Project page (GitHub Pages) |
 | [docs/charts.md](docs/charts.md) | Register of kept charts, with the relationship each shows (Chart Selection) |
 | [docs/data_dictionary.md](docs/data_dictionary.md) | Definition of every column |
